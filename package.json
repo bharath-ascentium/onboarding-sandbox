@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "test": "jest",
+    "test:bridge": "jest --config main/tests/formBridge/jest.config.js",
     "lint": "next lint"
   },
   "dependencies": {

@@ -3,6 +3,7 @@ import "../../app/globals.css";
 import "react-phone-input-2/lib/style.css";
 import { WorkflowProvider } from "@/main/contexts/WorkflowContext";
 import { FormProvider } from "@/main/contexts/FormContext";
+import { FormBridge } from "@/main/formBridge/FormBridge";
 import { Loader2 } from "lucide-react";
 import { Suspense } from "react";
 import { Toaster } from "@/shadcn/components/ui/sonner";
@@ -24,6 +25,7 @@ export default function RootLayout({
       <WorkflowProvider>
         <FormProvider>
           {children}
+          {process.env.NEXT_PUBLIC_FORM_BRIDGE === "on" && <FormBridge />}
           <Toaster position="top-right" />
         </FormProvider>
       </WorkflowProvider>

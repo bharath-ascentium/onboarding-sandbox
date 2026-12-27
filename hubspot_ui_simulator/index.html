@@ -12,6 +12,7 @@
   p { margin: 0 0 24px; color: #516f90; }
   label { display: block; margin-bottom: 18px; font-weight: 600; }
   input { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid #99acc2; border-radius: 4px; font: inherit; font-weight: 400; color: inherit; }
+  input[type="checkbox"] { display: inline-block; width: auto; margin: 0 6px 0 0; }
   input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #7fd1de; outline-offset: 1px; }
   button, .open { display: inline-block; padding: 11px 22px; border: 0; border-radius: 4px; background: #c93a14; color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
   button:disabled { opacity: .6; cursor: wait; }
@@ -31,6 +32,7 @@
     <label>Client email <input name="clientEmail" type="email" autocomplete="off" required></label>
     <label>Proposed company name <input name="companyName" autocomplete="off" required></label>
     <label>Deal owner email <input name="dealOwnerEmail" type="email" autocomplete="off" required></label>
+    <label><input name="prelimKyc" type="checkbox"> Perform Prelim KYC (adds the Director / BO step)</label>
     <button id="send">Send Onboarding Form</button>
   </form>
 

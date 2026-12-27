@@ -12,7 +12,8 @@ const PORT = 4000;
 const APP_URL = "http://localhost:3000";
 const PAGE_FILE = new URL("./index.html", import.meta.url);
 
-// Same value HubSpot sends when "Perform Prelim KYC" is unticked
+// Same values HubSpot sends when "Perform Prelim KYC" is ticked or unticked
+const PRELIM_KYC_TYPE = "prelim_kyc_welcome_email";
 const ONBOARDING_TYPE = "onboarding_notstarted_welcome_email";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_BODY_BYTES = 10_000;
@@ -69,6 +70,7 @@ async function callApp(path, body) {
 
 async function startOnboarding(input) {
   const form = readForm(input);
+  const onboardingType = input.prelimKyc ? PRELIM_KYC_TYPE : ONBOARDING_TYPE;
   const dealId = String(Date.now());
   const now = new Date().toISOString();
 
@@ -77,8 +79,8 @@ async function startOnboarding(input) {
     instanceId: dealId,
     jurisdiction: "sg",
     workflowVersion: 1,
-    status: ONBOARDING_TYPE,
-    onboardingType: ONBOARDING_TYPE,
+    status: onboardingType,
+    onboardingType,
     emailId: form.clientEmail,
     agentEmail: form.clientEmail,
     userName: form.clientName,
@@ -96,7 +98,7 @@ async function startOnboarding(input) {
     name: form.clientName,
     cssic: [],
     nomineeDirector: null,
-    onboardingType: ONBOARDING_TYPE,
+    onboardingType,
     dealOwnerEmail: form.dealOwnerEmail,
   });
 

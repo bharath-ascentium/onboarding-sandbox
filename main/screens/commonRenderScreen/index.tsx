@@ -7,6 +7,7 @@ import WorkflowLayout from "@/main/layouts/WorkflowLayout";
 import { FormField, useIsMobile, ValidationError } from "@incorp-inc/commons-package";
 import { Button, ScreenDescription } from "@incorp-inc/storybook-package";
 import RenderFields from "@/main/components/storybookOverrides/RenderFields";
+import { AiFieldBadge } from "@/main/formBridge/AiFieldBadge";
 import React, {
   Fragment,
   useEffect,
@@ -1037,9 +1038,11 @@ export default function CommonRenderScreen(props: any): React.JSX.Element {
       return (
         <div
           key={field.id}
+          data-bridge-field={field.id}
           className={`${hasError || hasNestedError ? "relative" : ""} ${field.type === "toggleFields" ? "col-span-full" : ""
             }`}
         >
+          <AiFieldBadge fieldId={field.id} />
           <RenderFields
             field={{
               ...processedField,

@@ -24,6 +24,7 @@ import { LoggerFunctions } from "../hooks/useWorkflowHooks";
 import { COMPANY_CHECK_KEYS, defaultValueFields } from "../utils/constants";
 import { encryptValue } from "../utils/serverFunctionUtils";
 import { fetchCompanyNameCheck, CompanyNameCheckResult } from "../utils/companyNameCheck";
+import { mergeSavedFormData } from "../utils/mergeSavedFormData";
 
 function sanitizePayload(data: any): any {
   if (
@@ -139,7 +140,8 @@ export const FormProvider: React.FC<{ children: ReactNode }> = ({
         Object.keys(isDirty).length > 0
       ) {
         await saveFormData();
-        setIsDirty({});
+        // Edits made while saving still need their own save
+        setIsDirty((prev) => (prev === isDirty ? {} : prev));
         // setLastSaved(new Date());
       }
     };
@@ -895,7 +897,9 @@ export const FormProvider: React.FC<{ children: ReactNode }> = ({
           residencyIdentification: isOnlySingaporeResidentYes(formValue?.residencyIdentification) ? data?.residencyIdentification : formValue?.residencyIdentification
         };
         const syncedFormData = syncClientAdminState(formDataValue);
-        setFormData(syncedFormData);
+        setFormData((prev: any) =>
+          mergeSavedFormData(prev, formData, syncedFormData)
+        );
       } catch {
         console.error("Error fetching existing form data");
         formDataValue = {
@@ -956,7 +960,9 @@ export const FormProvider: React.FC<{ children: ReactNode }> = ({
         console.log("Form data saved successfully");
         // setLastSaved(new Date());
         setIsSubmitting(false);
-        setFormData(formDataValue);
+        setFormData((prev: any) =>
+          mergeSavedFormData(prev, formData, formDataValue)
+        );
         return true;
       } else {
         if (response.status === 403) {
@@ -964,7 +970,9 @@ export const FormProvider: React.FC<{ children: ReactNode }> = ({
         }
         console.error("Failed to save form data:", response.status);
         setIsSubmitting(false);
-        setFormData(formDataValue);
+        setFormData((prev: any) =>
+          mergeSavedFormData(prev, formData, formDataValue)
+        );
         return false;
       }
 

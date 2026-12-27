@@ -22,6 +22,17 @@ Use test details only.
 3. Open http://localhost:4000, fill in the four boxes and click **Send Onboarding Form**.
 4. Click **Open form**, accept the welcome page and type the client email.
 
+## Try the form bridge
+
+The bridge lets the future chat widget read and fill the form. `npm run dev:local` switches it on.
+
+1. On http://localhost:4000, tick **Perform Prelim KYC**, send the form and open it.
+2. Accept the welcome page and type the client email. The terminal shows `[BRIDGE ...] READY`.
+3. In the browser console (F12), run `bridgeDemo()`. It fills the form with made-up values, two of them wrong on purpose.
+4. Watch the `[BRIDGE ...]` lines in the terminal. They show field names and outcomes, never answers.
+
+Run the automated checks with `npm run test:bridge`.
+
 ## Files
 
 - `index.html`: the page you fill in
