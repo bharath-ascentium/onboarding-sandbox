@@ -1,0 +1,232 @@
+@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  --radius: 0.625rem;
+  --card: oklch(1 0 0);
+  --card-foreground: #081127;
+  --popover: oklch(1 0 0);
+  --popover-foreground: #081127;
+  /* Primary color - Ascentium theme */
+  --primary: #ff6611;
+  --primary-foreground: oklch(0.985 0 0);
+  /* Secondary color - Ascentium theme */
+  --secondary: #077069;
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.4 0 0);
+  /* Accent color - #336699 */
+  --accent: #336699;
+  --accent-foreground: oklch(0.985 0 0);
+  /* Light Gray */
+  --light-gray: #a4a4a5;
+  --medium-gray: #c3cacf;
+  /* Destructive uses primary red */
+  --destructive: #bb2121;
+  --destructive-foreground: oklch(0.985 0 0);
+  /* Updated borders to match brand gray #C3CACF */
+  --border: #c3cacf;
+ --input: #d9dee3;
+  /* Focus uses accent color */
+  --focus: #000000;
+  --ring: #336699;
+  /* Chart colors using brand palette */
+  --chart-1: #bb2121; /* Primary red */
+  --chart-2: #336699; /* Accent blue */
+  --chart-3: #2f465a; /* Secondary dark */
+  --chart-4: #666666; /* Medium gray */
+  --chart-5: #c3cacf; /* Light gray */
+  /* Updated sidebar colors */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: #2f465a;
+  --sidebar-primary: #bb2121;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: #2f465a;
+  --sidebar-border: #c3cacf;
+  --sidebar-ring: #336699;
+  --background: oklch(1 0 0);
+  --foreground: #081127;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+.dark {
+  --background: #081127;
+  --foreground: #f7fafc;
+  --card: #081127;
+  --card-foreground: #f7fafc;
+  --popover: #081127;
+  --popover-foreground: #f7fafc;
+  /* Ascentium theme - dark mode primary */
+  --primary: #f7fafc;
+  --primary-foreground: #0f172a;
+  --secondary: #1e293b;
+  /* Keep focus consistent with accent blue */
+  --focus: #336699;
+  --secondary-foreground: #f7fafc;
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  /* Use accent blue in dark mode */
+  --accent: #5391cf;
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: #bb2121;
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: #336699;
+  /* Updated chart colors for dark mode */
+  --chart-1: #bb2121; /* Primary red */
+  --chart-2: #336699; /* Accent blue */
+  --chart-3: #769 (0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: #bb2121;
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: #336699;
+}
+
+/* @layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+} */
+
+/* Workflow tabs styling */
+.workflow-tabs .ant-tabs-nav {
+  margin-bottom: 24px;
+}
+
+.workflow-tabs .ant-tabs-nav::before {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.workflow-tabs .ant-tabs-tab {
+  padding: 12px 16px;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.workflow-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #1890ff;
+  font-weight: 500;
+}
+
+.workflow-tabs .ant-tabs-ink-bar {
+  background-color: #1890ff;
+  height: 3px;
+}
+
+/* Form field styling */
+.ant-form-item-label > label {
+  font-weight: 500;
+  color: #333;
+}
+
+.ant-form-item-required::before {
+  display: none !important;
+}
+
+/* .ant-input, */
+.ant-select-selector {
+  border-radius: 4px !important;
+  padding: 10px 12px !important;
+  height: auto !important;
+}
+
+.ant-select-selector .ant-select-selection-item {
+  line-height: 1.5 !important;
+}
+
+.ant-btn-primary {
+  background-color: #1890ff;
+  border-color: #1890ff;
+}
+
+.ant-btn-primary:hover {
+  background-color: #40a9ff;
+  border-color: #40a9ff;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 640px) {
+  .ant-form-item {
+    margin-bottom: 16px;
+  }
+
+  .workflow-tabs .ant-tabs-tab {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+/* Progress indicator styling */
+.progress-indicator {
+  border: 2px solid #f0f0f0;
+  border-radius: 50%;
+  height: 48px;
+  width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  font-size: 14px;
+  color: #555;
+}
+
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+.react-datepicker-popper {
+  z-index: 99 !important;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* For Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.hideScrollbar::-webkit-scrollbar {
+  display: none; /* For Chrome, Safari, and newer Edge */
+}
+
+.flag-dropdown {
+  background-color: #d8d7d7 !important;
+  border: none !important;
+  border-right: 1px solid var(--border) !important;
+  margin: 2px;
+  z-index:40 !important
+}
+
+.react-tel-input .country-list .country {
+  padding: 7px 19px !important;
+}
+
+.react-tel-input .country-list {
+  /* For Chrome, Safari, and newer Edge */
+  scrollbar-width: none; /* For Firefox */
+  -ms-overflow-style: none; /* For IE and Edge */
+}
+
+.react-tel-input .country-list .search {
+  padding: 10px 14px 10px 8px !important;
+}

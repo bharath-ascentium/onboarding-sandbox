@@ -1,0 +1,3912 @@
+{
+  "id": "sg_incorporation-v1",
+  "version": 1,
+  "name": "Entity Onboarding",
+  "description": "Comprehensive Know Your Customer workflow for onboarding",
+  "lastUpdated": "2025-05-20",
+  "workflowNote": "The information in this form is required pursuant to the Corporate Service Provider Act 2024 and the Corporate Service Providers Regulation 2025, which come into effect on 9 June 2025",
+  "workflowInformation": "Client Entity refers to the company/incorporation/entity which will be incorporated or to be taken over",
+  "acraAttemptLimit": 5,
+  "steps": [
+    {
+      "id": "pre-deal-closing",
+      "name": "Prelim KYC",
+      "order": 1,
+      "stage": "Prelim_KYC",
+      "initialStatus": "prelim_kyc",
+      "emailVerificationStatus": "prelim_kyc_inprogress",
+      "checkAtleastOneBo": true,
+      "stageDetails": {
+        "title": "Onboarding Form",
+        "description": "Part A: Basic Information",
+        "hideDetailsWhen": [
+          "onboarding_notstarted_welcome_email"
+        ]
+      },
+      "successStages": [
+        "prelim_kyc_submitted",
+        "prelim_kyc_success",
+        "prelim_kyc_submitted_processed",
+        "prelim_kyc_success_processed"
+      ],
+      "stageSuccessMessage": {
+        "title": "🎉Great job! You’ve completed Part A: Basic Information",
+        "description": "We’re now reviewing your details to make sure everything’s in order. Once that’s done, we’ll guide you through the next steps of your onboarding journey.",
+        "noteText": "We’ll be in touch shortly!"
+      },
+      "stageConfirmationText": "By entering my full name below, I confirm that the information provided for the Onboarding is accurate and complete, and that I am authorized to submit it",
+      "stageConfirmationDealownerText": "By checking this box, I confirm that I have reviewed the information provided by the client, it is accurate, complete, and ready for submission",
+      "emailTemplateId": "PRELIM_KYC_SUBMITTED",
+      "signatureKey": "prelimKYC",
+      "completionStatus": "prelim_kyc_submitted",
+      "description": "Initial data collection before closing the deal",
+      "screens": [
+        {
+          "id": "agent_information_screen_v1",
+          "path": "agent-info",
+          "hideName": true,
+          "name": "Agent Information",
+          "component": "Agent_Information",
+          "required": false,
+          "note": "The information in this form is required pursuant to the Corporate Service Provider Act 2024 and the Corporate Service Providers Regulation 2025, which come into effect on 9 June 2025",
+          "stickyNotes": {
+            "instruction": [
+              {
+                "title": "Beneficial Owners (BO)",
+                "type": "info",
+                "content": "Ownership-Based Identification: The first step is to identify the natural persons (individuals) who ultimately own all the assets or undertakings of the body corporate. This includes individuals who hold ownership directly or indirectly, whether alone or jointly."
+              },
+              {
+                "title": "Person having ultimate control or ultimate effective control",
+                "type": "info",
+                "content": "Control-Based Identification: If there is uncertainty about who owns the assets, or no one owns them outright, the next step is to identify the individuals who have ultimate control or effective control over the body corporate. This could include those with decision-making authority or veto rights. "
+              },
+              {
+                "title": "Person having executive authority of the Client Entity",
+                "type": "info",
+                "content": "Executive Authority Identification: If no individuals can be identified through ownership or control, the final step is to identify those who hold executive authority within the body corporate, such as directors or senior management."
+              }
+            ]
+          },
+          "formFields": [
+            {
+              "id": "capacity",
+              "type": "multiSelect",
+              "headerTitle": "Let us know in what capacity you're submitting this form",
+              "placeholder": "Select your Capacity",
+              "searchable": false,
+              "disableGridView": true,
+              "required": true,
+              "selectedKey": {
+                "singular": "Capacity",
+                "plural": "Capacities"
+              },
+              "options": [
+                {
+                  "value": "Director",
+                  "label": "Director"
+                },
+                {
+                  "value": "BO",
+                  "label": "Beneficial Owners (BO)",
+                  "instruction": [
+                    {
+                      "title": "Beneficial Owners (BO)",
+                      "type": "info",
+                      "content": "Ownership-Based Identification: The first step is to identify the natural persons (individuals) who ultimately own all the assets or undertakings of the body corporate. This includes individuals who hold ownership directly or indirectly, whether alone or jointly."
+                    }
+                  ]
+                },
+                {
+                  "value": "Person having ultimate control or ultimate effective control",
+                  "label": "Person having ultimate control or ultimate effective control",
+                  "instruction": [
+                    {
+                      "title": "Person having ultimate control or ultimate effective control",
+                      "type": "info",
+                      "content": "Control-Based Identification: If there is uncertainty about who owns the assets, or no one owns them outright, the next step is to identify the individuals who have ultimate control or effective control over the body corporate. This could include those with decision-making authority or veto rights. "
+                    }
+                  ]
+                },
+                {
+                  "label": "Person having executive authority of the Client Entity",
+                  "value": "Person having executive authority of the Client Entity",
+                  "instruction": [
+                    {
+                      "title": "Person having executive authority of the Client Entity",
+                      "type": "info",
+                      "content": "Executive Authority Identification: If no individuals can be identified through ownership or control, the final step is to identify those who hold executive authority within the body corporate, such as directors or senior management."
+                    }
+                  ]
+                }
+              ],
+              "validations": [
+                "required"
+              ]
+            },
+            {
+              "id": "agentFullName",
+              "restrictSpecialCharacters": false,
+              "type": "text",
+              "encryptValue": true,
+              "layout": "row",
+              "enableWhen": "capacity",
+              "label": "Full Name",
+              "placeholder": "Enter Full Name",
+              "required": true,
+              "validations": [
+                "required"
+              ]
+            },
+            {
+              "id": "agentEmail",
+              "type": "email",
+              "encryptValue": true,
+              "inputType": "email",
+              "required": true,
+              "layout": "row",
+              "disabled": true,
+              "placeholder": "Enter Email Address",
+              "label": "Email Address",
+              "validations": [
+                "required",
+                "email"
+              ]
+            },
+            {
+              "id": "agentNationality",
+              "type": "select",
+              "label": "Nationality",
+              "encryptValue": true,
+              "enableWhen": "capacity",
+              "placeholder": "Select Nationality",
+              "required": true,
+              "options": "api:fetch-countries?nationality=true",
+              "defaultValue": "Singaporean",
+              "searchable": true,
+              "triggers": [
+                {
+                  "targetField": "uniqueIdValue",
+                  "updateWhen": "Singaporean",
+                  "updatedValue": "NRIC"
+                },
+                {
+                  "targetField": "uniqueIdValue",
+                  "updateWhen": "!Singaporean",
+                  "updatedValue": "Passport"
+                }
+              ],
+              "validations": [
+                "required"
+              ]
+            },
+            {
+              "id": "residencyIdentification",
+              "type": "hierarchicalToggle",
+              "enableWhen": "capacity",
+              "label": "Identification Number",
+              "required": true,
+              "encryptValue": true,
+              "layout": "row",
+              "dependsOn": "agentNationality",
+              "autoSelectWhen": {
+                "fieldName": "agentNationality",
+                "fieldValue": "Singaporean",
+                "selectStep": "singaporeResident",
+                "selectOption": "yes"
+              },
+              "steps": [
+                {
+                  "id": "singaporeResident",
+                  "label": "Are you a Singapore Citizen or PR?​",
+                  "required": false,
+                  "yesOption": {
+                    "label": "Singapore Resident Identification",
+                    "dataKey": "nric",
+                    "fields": [
+                      {
+                        "id": "nricNumber",
+                        "type": "text",
+                        "label": "NRIC Number",
+                        "placeholder": "Enter NRIC number (e.g., S1234567A)",
+                        "required": true,
+                        "validations": [
+                          "required",
+                          "regex:^[STFGM]\\d{7}[A-Z]$"
+                        ]
+                      }
+                    ]
+                  },
+                  "noOption": {
+                    "label": "Non-Resident",
+                    "nextStep": "employmentPass"
+                  }
+                },
+                {
+                  "id": "employmentPass",
+                  "label": "Do you have an Employment Pass?",
+                  "description": "For non-residents working in Singapore",
+                  "required": true,
+                  "yesOption": {
+                    "label": "Employment Pass Details",
+                    "dataKey": "fin",
+                    "fields": [
+                      {
+                        "id": "finNumber",
+                        "type": "text",
+                        "label": "FIN Number",
+                        "placeholder": "Enter FIN number (e.g., G1234567A)",
+                        "required": true,
+                        "validations": [
+                          "required",
+                          "regex:^[FGM]\\d{7}[A-Z]$"
+                        ],
+                        "description": "Singapore Employment Pass Holder ID"
+                      }
+                    ]
+                  },
+                  "noOption": {
+                    "label": "Foreign Identification",
+                    "dataKey": "passport",
+                    "fields": [
+                      {
+                        "id": "passportNumber",
+                        "type": "text",
+                        "label": "Passport Number",
+                        "placeholder": "Enter passport number",
+                        "required": true,
+                        "validations": [
+                          "required",
+                          "regex:^[A-Z0-9]{6,9}$"
+                        ],
+                        "description": "Non-resident / Foreigner identification"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "validations": [
+                "required"
+              ]
+            },
+            {
+              "id": "incorporationType",
+              "type": "radio",
+              "required": true,
+              "defaultValue": "new",
+              "disableGridView": true,
+              "enableWhen": "capacity",
+              "conditionalHidden": [
+                {
+                  "dependsOn": "onboardingType",
+                  "formDataValue": false,
+                  "hideWhen": "onboarding_notstarted_welcome_email"
+                }
+              ],
+              "options": [
+                {
+                  "value": "new",
+                  "label": "I'm registering a new company"
+                },
+                {
+                  "value": "existing",
+                  "label": "I'm providing details of an existing company"
+                }
+              ],
+              "triggers": [
+                {
+                  "targetField": "acraFetchedValues",
+                  "updateWhen": "new",
+                  "updatedValue": []
+                }
+              ],
+              "validations": [
+                "required"
+              ]
+            },
+            {
+              "id": "newIncorporationDetails",
+              "type": "conditional",
+              "dependsOn": "incorporationType",
+              "showWhen": "existing",
+              "conditionalHidden": [
+                {
+                  "dependsOn": "onboardingType",
+                  "formDataValue": false,
+                  "hideWhen": "onboarding_notstarted_welcome_email"
+                }
+              ],
+              "enableWhen": "capacity",
+              "fields": [
+                {
+                  "id": "uen",
+                  "type": "text",
+                  "layout": "row",
+                  "auditRecords": true,
+                  "label": "Unique Entity Number (UEN)",
+                  "enableWhen": "capacity",
+                  "placeholder": "111111111J",
+                  "encryptValue": true,
+                  "restrictSpecialCharacters": true,
+                  "required": true,
+                  "checkAcraLimit": true,
+                  "description": "Attempts Remaining: dynamicNumber",
+                  "triggers": [
+                    {
+                      "targetField": "acraFetchedKeys",
+                      "updateWhen": "any",
+                      "updatedValue": false
+                    },
+                    {
+                      "targetField": "acraFetchedValues",
+                      "updateWhen": "any",
+                      "anyValueUpdate": true,
+                      "updatedValue": []
+                    }
+                  ]
+                },
+                {
+                  "id": "acraFetchedKeys",
+                  "required": false,
+                  "type": "toggle",
+                  "label": "Fetch Data from ACRA",
+                  "showDescriptionWhen": true,
+                  "defaultValue": false,
+                  "triggers": [
+                    {
+                      "targetField": "acraFetchedValues",
+                      "updateWhen": false,
+                      "updatedValue": []
+                    },
+                    {
+                      "targetField": "acraFetchedValues",
+                      "updateWhen": true,
+                      "callFunction": "fetchAcraData",
+                      "passValue": "uen",
+                      "return": true
+                    },
+                    {
+                      "targetField": "error",
+                      "updateWhen": false,
+                      "updateKey": "uen",
+                      "updatedValue": ""
+                    }
+                  ],
+                  "disableFieldByAcraLimit": true,
+                  "layout": "row"
+                },
+                {
+                  "id": "acraFetchedValues",
+                  "required": false,
+                  "hideView": true,
+                  "layout": "row",
+                  "defaultValue": []
+                },
+                {
+                  "id": "entityName",
+                  "type": "text",
+                  "label": "Company Name",
+                  "enableWhen": "capacity",
+                  "auditRecords": true,
+                  "required": true,
+                  "validations": [
+                    "required"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "newIncorporationDetails",
+              "type": "conditional",
+              "enableWhen": "capacity",
+              "conditionalHidden": [
+                {
+                  "dependsOn": "onboardingType",
+                  "formDataValue": false,
+                  "hideWhen": "onboarding_notstarted_welcome_email"
+                }
+              ],
+              "dependsOn": "incorporationType",
+              "showWhen": "new",
+              "fields": [
+                {
+                  "id": "proposedNames",
+                  "type": "textArray",
+                  "auditRecords": true,
+                  "fieldLabel": "Proposed Name",
+                  "label": "Proposed Name(s) of the Client Entity",
+                  "enableWhen": "capacity",
+                  "description": "Please give us 3 options, if any, in order of preference",
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "ctaAction": {
+                    "show": true,
+                    "name": "Check Availability",
+                    "action": "/v1/cms",
+                    "fieldName": "companyName"
+                  },
+                  "showCtaFor": 1,
+                  "ischeckable": true,
+                  "placeholder": "My Company Name Pte Ltd",
+                  "required": true,
+                  "validations": [
+                    "required"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "corporationType",
+              "type": "select",
+              "label": "Type of Corporation",
+              "enableWhen": "capacity",
+              "conditionalHidden": [
+                {
+                  "dependsOn": "onboardingType",
+                  "formDataValue": false,
+                  "hideWhen": "onboarding_notstarted_welcome_email"
+                }
+              ],
+              "position": "top",
+              "auditRecords": true,
+              "searchable": false,
+              "options": [
+                {
+                  "value": "foreign_company",
+                  "label": "Foreign Company (Singapore Branch)"
+                },
+                {
+                  "value": "limited_liability_partnership",
+                  "label": "Limited Liability Partnership"
+                },
+                {
+                  "value": "limited_partnership",
+                  "label": "Limited Partnership"
+                },
+                {
+                  "value": "offshore_company",
+                  "label": "Offshore Company"
+                },
+                {
+                  "value": "Private_company_limited_by_shares",
+                  "label": "Private Company Limited By Shares"
+                },
+                {
+                  "value": "public_company_limited_by_guarantee",
+                  "label": "Public Company Limited by Guarantee"
+                },
+                {
+                  "value": "public_company_listed",
+                  "label": "Public Company (Listed)"
+                },
+                {
+                  "value": "public_company_non_listed",
+                  "label": "Public Company (Non-Listed)"
+                },
+                {
+                  "value": "variable_capital_company",
+                  "label": "Variable Capital Company"
+                },
+                {
+                  "value": "others",
+                  "label": "Others"
+                }
+              ],
+              "validations": [
+                "required"
+              ],
+              "triggers": [
+                {
+                  "targetField": "doesHavePaidUpCapital",
+                  "updateWhen": "any",
+                  "updatedValue": true
+                },
+                {
+                  "targetField": "doesHavePaidUpCapital",
+                  "updateWhen": "variable_capital_company",
+                  "updatedValue": false
+                }
+              ]
+            },
+            {
+              "id": "otherTypes",
+              "type": "conditional",
+              "enableWhen": "capacity",
+              "dependsOn": "corporationType",
+              "showWhen": "others",
+              "fields": [
+                {
+                  "id": "otherCorporationTypes",
+                  "type": "text",
+                  "auditRecords": true,
+                  "label": "Other Corporation",
+                  "placeholder": "Enter Other Corporation",
+                  "required": true,
+                  "validations": [
+                    "required"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "FormerDateDetails",
+              "type": "conditional",
+              "dependsOn": "incorporationType",
+              "conditionalHidden": [
+                {
+                  "dependsOn": "onboardingType",
+                  "formDataValue": false,
+                  "hideWhen": "onboarding_notstarted_welcome_email"
+                }
+              ],
+              "showWhen": "existing",
+              "fields": [
+                {
+                  "id": "placeOfRegistration",
+                  "type": "placeSearch",
+                  "auditRecords": true,
+                  "label": "Place of Registration",
+                  "placeholder": "Enter Place of Registration",
+                  "enableWhen": "capacity",
+                  "searchable": true,
+                  "validations": [
+                    "required"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "individual_information_screen_v1",
+          "path": "individual-info",
+          "name": "Director Details",
+          "hideName": true,
+          "conditionalHidden": [
+            {
+              "dependsOn": "onboardingType",
+              "formDataValue": false,
+              "hideWhen": "onboarding_notstarted_welcome_email"
+            }
+          ],
+          "component": "Individual_Info",
+          "required": true,
+          "stickyNotes": {
+            "title": "More about BO",
+            "instruction": [
+              {
+                "title": "Beneficial Owner (BO)",
+                "type": "info",
+                "content": "Beneficial Owners are the natural persons who",
+                "list": [
+                  "Ultimately owns all (alone or together with other BOs) of the assets or undertakings of the body corporate",
+                  "Has ultimate control or ultimate effective control over the body corporate",
+                  "Has executive authority (e.g. Directors, Managing Directors, Partners, Chief Executive Officers, etc) in the body corporate, or in equivalent or similar positions"
+                ]
+              }
+            ]
+          },
+          "formFields": [
+            {
+              "id": "directorDetails",
+              "type": "array",
+              "label": "Director / BO Details",
+              "disableGridView": true,
+              "useCardLayout": true,
+              "auditEvents": {
+                "eventName": "Director_Added"
+              },
+              "ctaText": "Add Director / BO",
+              "hideBorder": true,
+              "encryptValue": true,
+              "notFoundText": "Please add Director / BO details",
+              "displayText": "Please provide at least one Director's Details.",
+              "popupInformation": [
+                {
+                  "title": "Role",
+                  "description": "Select the Capacity in which the individual is associated with the company, such as BO or Director.",
+                  "type": "info"
+                }
+              ],
+              "hidePadding": true,
+              "required": true,
+              "minItems": 1,
+              "minDirectors": "At least one director is required",
+              "customValidations": {
+                "requireDirector": {
+                  "message": "At least one person must have the relationship 'Director'"
+                }
+              },
+              "itemFields": [
+                {
+                  "id": "addClientAdmin",
+                  "type": "boolean",
+                  "label": "Copy individual details entered at the beginning of the form",
+                  "required": false,
+                  "defaultValue": false
+                },
+                {
+                  "id": "relationship",
+                  "type": "select",
+                  "showDisplayName": true,
+                  "layout": "row",
+                  "displayOrder": 2,
+                  "label": "Role",
+                  "placeholder": "Select Role",
+                  "required": true,
+                  "options": [
+                    {
+                      "label": "Director",
+                      "value": "Director"
+                    },
+                    {
+                      "label": "Beneficial Owner (BO)",
+                      "value": "Beneficial Owner"
+                    }
+                  ],
+                  "passInstanceId": true,
+                  "parentId": "directorDetails",
+                  "validations": [
+                    "required"
+                  ],
+                  "conditionalRenderFields": [
+                    {
+                      "dependedOn": "relationship",
+                      "showWhen": "Director",
+                      "fields": [
+                        {
+                          "id": "isDirectorAndBo",
+                          "type": "boolean",
+                          "layout": "row",
+                          "label": "Is the Director also an Beneficial Owner (BO)?",
+                          "required": false
+                        }
+                      ]
+                    },
+                    {
+                      "dependedOn": "relationship",
+                      "showWhen": "Beneficial Owner",
+                      "fields": [
+                        {
+                          "id": "isBoAndDirector",
+                          "type": "boolean",
+                          "layout": "row",
+                          "label": "Is this Beneficial Owner (BO) also an Director?",
+                          "required": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "boTypes",
+                  "type": "conditional",
+                  "dependsOn": "relationship",
+                  "showWhen": "Beneficial Owner",
+                  "fields": [
+                    {
+                      "id": "boTypes",
+                      "type": "select",
+                      "label": "Type of BO",
+                      "layout": "row",
+                      "placeholder": "Select BO Types",
+                      "required": true,
+                      "passInstanceId": true,
+                      "options": [
+                        {
+                          "label": "Ultimately own all (alone or together with other BOs) the assets or undertakings of the body corporate",
+                          "value": "ultimatelyOwnAllAssets"
+                        },
+                        {
+                          "label": "Person having ultimate control or ultimate effective control over the body corporate",
+                          "value": "ultimateControl"
+                        },
+                        {
+                          "label": "Person having executive authority in the body corporate",
+                          "value": "executiveAuthority"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "boTypesForDirector",
+                  "type": "conditional",
+                  "dependsOn": "isDirectorAndBo",
+                  "showWhen": true,
+                  "fields": [
+                    {
+                      "id": "boTypes",
+                      "type": "select",
+                      "label": "Type of BO",
+                      "layout": "row",
+                      "placeholder": "Select BO Types",
+                      "required": true,
+                      "passInstanceId": true,
+                      "options": [
+                        {
+                          "label": "Ultimately own all (alone or together with other BOs) the assets or undertakings of the body corporate",
+                          "value": "ultimatelyOwnAllAssets"
+                        },
+                        {
+                          "label": "Person having ultimate control or ultimate effective control over the body corporate",
+                          "value": "ultimateControl"
+                        },
+                        {
+                          "label": "Person having executive authority in the body corporate",
+                          "value": "executiveAuthority"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "fullName",
+                  "restrictSpecialCharacters": false,
+                  "type": "text",
+                  "layout": "row",
+                  "label": "Full Name",
+                  "description": "Enter full name as per your identity document",
+                  "displayOrder": 1,
+                  "placeholder": "Enter Full Name",
+                  "showDisplayName": true,
+                  "required": true,
+                  "validations": [
+                    "required"
+                  ]
+                },
+                {
+                  "id": "isAliasPresent",
+                  "type": "radio",
+                  "label": "Do you have an alias?",
+                  "required": true,
+                  "layout": "row",
+                  "defaultValue": "No",
+                  "options": [
+                    {
+                      "value": "Yes",
+                      "label": "Yes"
+                    },
+                    {
+                      "value": "No",
+                      "label": "No"
+                    }
+                  ]
+                },
+                {
+                  "id": "aliasDetails",
+                  "type": "conditional",
+                  "dependsOn": "isAliasPresent",
+                  "showWhen": "Yes",
+                  "fields": [
+                    {
+                      "id": "alias",
+                      "type": "text",
+                      "label": "Alias",
+                      "layout": "row",
+                      "required": true,
+                      "validations": [
+                        "required"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "gender",
+                  "type": "radio",
+                  "label": "Gender",
+                  "showDisplayName": true,
+                  "required": true,
+                  "options": [
+                    {
+                      "value": "Male",
+                      "label": "Male"
+                    },
+                    {
+                      "value": "Female",
+                      "label": "Female"
+                    }
+                  ],
+                  "validations": [
+                    "required"
+                  ],
+                  "layout": "row"
+                },
+                {
+                  "id": "dateOfBirth",
+                  "type": "date",
+                  "label": "Date of Birth",
+                  "placeholder": "DD/MM/YYYY",
+                  "required": true,
+                  "layout": "row",
+                  "validations": [
+                    "required",
+                    "pastDate",
+                    "yearLimit:20"
+                  ],
+                  "dateOnly": true
+                },
+                {
+                  "id": "nationality",
+                  "type": "select",
+                  "label": "Nationality",
+                  "placeholder": "Select nationality",
+                  "required": true,
+                  "showDisplayName": true,
+                  "layout": "row",
+                  "options": "api:fetch-countries?nationality=true",
+                  "defaultValue": "Singaporean",
+                  "searchable": true,
+                  "validations": [
+                    "required"
+                  ],
+                  "triggers": [
+                    {
+                      "targetField": "uniqueId",
+                      "action": "updateOptions",
+                      "conditions": [
+                        {
+                          "when": "Singaporean",
+                          "disableOptions": [
+                            ""
+                          ],
+                          "defaultValue": "NRIC",
+                          "resetValue": true
+                        },
+                        {
+                          "when": "!Singaporean",
+                          "disableOptions": [
+                            ""
+                          ],
+                          "defaultValue": "Passport",
+                          "resetValue": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "contactNumber",
+                  "type": "phoneNumber",
+                  "layout": "row",
+                  "label": "Contact Number",
+                  "internalConditionalRequired": true,
+                  "requiredWhen": {
+                    "dependsOn": "onboardingType",
+                    "when": "onboarding_notstarted"
+                  },
+                  "placeholder": "+65 9123 4567",
+                  "validations": [
+                    "required"
+                  ]
+                },
+                {
+                  "id": "email",
+                  "type": "email",
+                  "layout": "row",
+                  "uniqueValue": true,
+                  "internalConditionalRequired": true,
+                  "requiredWhen": {
+                    "dependsOn": "onboardingType",
+                    "when": "onboarding_notstarted"
+                  },
+                  "label": "Email Address",
+                  "placeholder": "Enter Email Address",
+                  "validations": [
+                    "required",
+                    "email"
+                  ]
+                },
+                {
+                  "id": "uniqueId",
+                  "type": "hierarchicalToggle",
+                  "enableWhen": "capacity",
+                  "label": "Identification Number",
+                  "required": true,
+                  "dependsOn": "nationality",
+                  "autoSelectWhen": {
+                    "fieldName": "nationality",
+                    "fieldValue": "Singaporean",
+                    "selectStep": "citizenshipCheck",
+                    "selectOption": "yes"
+                  },
+                  "steps": [
+                    {
+                      "id": "citizenshipCheck",
+                      "label": "Are you a Singapore Citizen or PR?​",
+                      "required": false,
+                      "yesOption": {
+                        "label": "NRIC Number",
+                        "dataKey": "nric",
+                        "fields": [
+                          {
+                            "id": "nricNumber",
+                            "type": "text",
+                            "label": "NRIC Number",
+                            "placeholder": "Enter NRIC number (e.g., S1234567A)",
+                            "required": true,
+                            "validations": [
+                              "required",
+                              "regex:^[STFGM]\\d{7}[A-Z]$"
+                            ]
+                          }
+                        ]
+                      },
+                      "noOption": {
+                        "label": "Non-Citizen/Non-PR",
+                        "nextStep": "employmentStatus"
+                      }
+                    },
+                    {
+                      "id": "employmentStatus",
+                      "label": "Do you have a Singapore Employment Pass (FIN)?",
+                      "description": "For non-citizens working in Singapore",
+                      "required": true,
+                      "yesOption": {
+                        "label": "FIN Number",
+                        "dataKey": "fin",
+                        "fields": [
+                          {
+                            "id": "finNumber",
+                            "type": "text",
+                            "label": "FIN Number",
+                            "placeholder": "Enter FIN number",
+                            "required": true,
+                            "validations": [
+                              "required",
+                              "regex:^[FGM]\\d{7}[A-Z]$"
+                            ]
+                          },
+                          {
+                            "id": "finIssueDate",
+                            "type": "date",
+                            "label": "FIN Issue Date",
+                            "placeholder": "DD/MM/YYYY",
+                            "required": true,
+                            "validations": [
+                              "required",
+                              "pastDate"
+                            ],
+                            "dateOnly": true
+                          },
+                          {
+                            "id": "finExpiryDate",
+                            "type": "date",
+                            "label": "FIN Expiry Date",
+                            "minDate": "today",
+                            "placeholder": "DD/MM/YYYY",
+                            "required": true,
+                            "validations": [
+                              "required"
+                            ],
+                            "dateOnly": true
+                          },
+                          {
+                            "id": "finEmployeer",
+                            "type": "text",
+                            "label": "FIN Employer",
+                            "placeholder": "Enter FIN employer",
+                            "required": false,
+                            "validations": [
+                              "required"
+                            ]
+                          }
+                        ]
+                      },
+                      "noOption": {
+                        "label": "Passport Number",
+                        "dataKey": "passport",
+                        "fields": [
+                          {
+                            "id": "passportNumber",
+                            "type": "text",
+                            "label": "Passport Number",
+                            "placeholder": "Enter passport number",
+                            "required": true,
+                            "validations": [
+                              "required",
+                              "regex:^[A-Z0-9]{6,9}$"
+                            ]
+                          },
+                          {
+                            "id": "passportIssueDate",
+                            "type": "date",
+                            "label": "Passport Issue Date",
+                            "placeholder": "DD/MM/YYYY",
+                            "required": true,
+                            "validations": [
+                              "required",
+                              "pastDate"
+                            ],
+                            "dateOnly": true
+                          },
+                          {
+                            "id": "passportExpiryDate",
+                            "type": "date",
+                            "label": "Passport Expiry Date",
+                            "minDate": "today",
+                            "placeholder": "DD/MM/YYYY",
+                            "required": true,
+                            "validations": [
+                              "required"
+                            ],
+                            "dateOnly": true
+                          },
+                          {
+                            "id": "passportCountry",
+                            "type": "select",
+                            "position": "top",
+                            "label": "Passport Country of Issue",
+                            "placeholder": "Select country",
+                            "required": true,
+                            "options": "api:fetch-countries",
+                            "searchable": true,
+                            "validations": [
+                              "required"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "validations": [
+                    "required"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-deal-closing",
+      "name": "Company Details",
+      "successStages": [
+        "onboarding_submitted",
+        "onboarding_verification",
+        "onboarding_verification_inprogress"
+      ],
+      "stageSuccessMessage": {
+        "title": "Thank you for completing the onboarding form — we appreciate your prompt response.",
+        "description": "We’re currently reviewing the information you’ve provided to ensure everything is in order.",
+        "noteText": "We’ll be in touch shortly!"
+      },
+      "order": 2,
+      "emailTemplateId": "ONBOARDING_SUBMITTED",
+      "stageDetails": {
+        "title": "Onboarding Form",
+        "description": "Part B: Supporting Documents & Detailed Information",
+        "hideDetailsWhen": [
+          "onboarding_notstarted_welcome_email"
+        ]
+      },
+      "initialStatus": "onboarding_notstarted",
+      "emailVerificationStatus": "onboarding_inprogress",
+      "stage": "Onboarding",
+      "signatureKey": "onboarding",
+      "completionStatus": "onboarding_verification",
+      "verificationInProgressStatus": "onboarding_verification_inprogress",
+      "finalStatus": "onboarding_submitted",
+      "description": "Comprehensive data collection after deal closing",
+      "screens": [
+        {
+          "id": "basic_entity_information_screen_v1",
+          "name": "Client Entity/Corporation Information - Part A",
+          "path": "basic-entity-info",
+          "component": "Entity_Information_Part_A",
+          "stickyNotes": {
+            "instruction": [
+              {
+                "title": "UEN (Unique Entity Number)",
+                "type": "info",
+                "content": "UEN (Unique Entity Number) is a standard identification number for all entities registered in Singapore."
+              },
+              {
+                "title": "Address of Registered Office",
+                "type": "info",
+                "content": "The official legal address of the company where all formal notices and correspondence will be sent.This address is publicly registered and must be maintained for legal and regulatory communication."
+              },
+              {
+                "title": "Principal Place of Business",
+                "type": "info",
+                "content": "The address used for sending invoices or billing-related communication.This ensures accurate financial documentation and invoice delivery for incorporation and related services."
+              },
+              {
+                "title": "Singapore Standard Industrial Classification (SSIC)",
+                "type": "info",
+                "content": "Singapore Standard Industrial Classification code represents your company's principal business activity and other significant business activities your company is involved in."
+              },
+              {
+                "title": "Company Secretary Appointment",
+                "type": "info",
+                "content": "To serve as Company Secretary"
+              },
+              {
+                "title": "Corporate Secretarial Services",
+                "type": "info",
+                "content": "To provide corporate secretarial support. These services include: ",
+                "list": [
+                  "Preparing and filing statutory documents such as resolutions, annual returns, and changes in company particulars",
+                  "Maintaining and updating statutory registers (e.g., register of members, directors, secretaries)",
+                  "Drafting board and shareholder resolutions and meeting minutes,- Monitoring filing deadlines and ensuring regulatory compliance",
+                  "Providing guidance on corporate governance best practices and regulatory developments"
+                ]
+              }
+            ]
+          },
+          "required": true,
+          "formFields": [
+            {
+              "id": "incorporationType",
+              "type": "radio",
+              "required": true,
+              "defaultValue": "new",
+              "enableWhen": "capacity",
+              "conditionalHidden": [
+                {
+                  "dependsOn": "onboardingType",
+                  "formDataValue": false,
+                  "showWhen": "onboarding_notstarted_welcome_email"
+                }
+              ],
+              "options": [
+                {
+                  "value": "new",
+                  "label": "I'm registering a new company"
+                },
+                {
+                  "value": "existing",
+                  "label": "I'm providing details of an existing company"
+                }
+              ],
+              "triggers": [
+                {
+                  "targetField": "acraFetchedValues",
+                  "updateWhen": "new",
+                  "updatedValue": []
+                },
+                {
+                  "targetField": "doesHavePaidUpCapital",
+                  "updateWhen": "new",
+                  "updatedValue": true
+                },
+                {
+                  "targetField": "doesHavePaidUpCapital",
+                  "updateWhen": "existing",
+                  "updatedValue": true
+                }
+              ],
+              "validations": [
+                "required"
+              ]
+            },
+            {
+              "id": "newIncorporationDetails",
+              "type": "conditional",
+              "dependsOn": "incorporationType",
+              "showWhen": "existing",
+              "conditionalHidden": [
+                {
+                  "dependsOn": "onboardingType",
+                  "formDataValue": false,
+                  "showWhen": "onboarding_notstarted_welcome_email"
+                }
+              ],
+              "enableWhen": "capacity",
+              "fields": [
+                {
+                  "id": "uen",
+                  "type": "text",
+                  "layout": "row",
+                  "auditRecords": true,
+                  "label": "Unique Entity Number (UEN)",
+                  "enableWhen": "capacity",
+                  "placeholder": "111111111J",
+                  "encryptValue": true,
+                  "restrictSpecialCharacters": true,
+                  "triggers": [
+                    {
+                      "targetField": "acraFetchedKeys",
+                      "updateWhen": "any",
+                      "anyValueUpdate": true,
+                      "updatedValue": false
+                    },
+                    {
+                      "targetField": "acraFetchedValues",
+                      "updateWhen": "any",
+                      "anyValueUpdate": true,
+                      "updatedValue": []
+                    }
+                  ],
+                  "required": true,
+                  "checkAcraLimit": true,
+                  "description": "Attempts Remaining: dynamicNumber"
+                },
+                {
+                  "id": "acraFetchedKeys",
+                  "required": false,
+                  "type": "toggle",
+                  "label": "Fetch Data from ACRA",
+                  "showDescriptionWhen": true,
+                  "defaultValue": false,
+                  "triggers": [
+                    {
+                      "targetField": "acraFetchedValues",
+                      "updateWhen": false,
+                      "updatedValue": []
+                    },
+                    {
+                      "targetField": "acraFetchedValues",
+                      "updateWhen": true,
+                      "callFunction": "fetchAcraData",
+                      "passValue": "uen",
+                      "return": true
+                    },
+                    {
+                      "targetField": "error",
+                      "updateWhen": false,
+                      "updateKey": "uen",
+                      "updatedValue": ""
+                    }
+                  ],
+                  "disableFieldByAcraLimit": true,
+                  "layout": "row"
+                },
+                {
+                  "id": "acraFetchedValues",
+                  "required": false,
+                  "hideView": true,
+                  "layout": "row",
+                  "defaultValue": []
+                },
+                {
+                  "id": "entityName",
+                  "type": "text",
+                  "label": "Company Name",
+                  "enableWhen": "capacity",
+                  "auditRecords": true,
+                  "required": true,
+                  "validations": [
+                    "required"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "newIncorporationDetails",
+              "type": "conditional",
+              "dependsOn": "incorporationType",
+              "showWhen": "new",
+              "fields": [
+                {
+                  "id": "proposedNames",
+                  "type": "textArray",
+                  "fieldLabel": "Proposed Name",
+                  "label": "Proposed Name(s) of the Client Entity",
+                  "enableWhen": "capacity",
+                  "minItems": 1,
+                  "description": "Please give us 3 options, if any, in order of preference",
+                  "maxItems": 3,
+                  "placeholder": "ABC Technology Pte Ltd",
+                  "required": true,
+                  "ctaAction": {
+                    "show": true,
+                    "name": "Check Availability",
+                    "action": "/v1/cms",
+                    "fieldName": "companyName"
+                  },
+                  "showCtaFor": 1,
+                  "validations": [
+                    "required"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "newIncorporationDetails",
+              "type": "conditional",
+              "dependsOn": "incorporationType",
+              "conditionalHidden": [
+                {
+                  "dependsOn": "onboardingType",
+                  "formDataValue": false,
+                  "hideWhen": "onboarding_notstarted_welcome_email"
+                }
+              ],
+              "showWhen": "existing",
+              "fields": [
+                {
+                  "id": "entityName",
+                  "type": "text",
+                  "label": "Company Name",
+                  "placeholder": "Innovation Corp Pte Ltd",
+                  "required": true,
+                  "layout": "row",
+                  "validations": [
+                    "required"
+                  ]
+                },
+                {
+                  "id": "uen",
+                  "type": "text",
+                  "encryptValue": true,
+                  "restrictSpecialCharacters": true,
+                  "label": "Unique Entity Number (UEN)",
+                  "layout": "row",
+                  "placeholder": "202012345G",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "id": "corporationType",
+              "type": "select",
+              "label": "Type of Corporation",
+              "enableWhen": "capacity",
+              "placeholder": "Select Corporation Type",
+              "required": true,
+              "searchable": false,
+              "options": [
+                {
+                  "value": "foreign_company",
+                  "label": "Foreign Company (Singapore Branch)"
+                },
+                {
+                  "value": "limited_liability_partnership",
+                  "label": "Limited Liability Partnership"
+                },
+                {
+                  "value": "limited_partnership",
+                  "label": "Limited Partnership"
+                },
+                {
+                  "value": "offshore_company",
+                  "label": "Offshore Company"
+                },
+                {
+                  "value": "Private_company_limited_by_shares",
+                  "label": "Private Company Limited By Shares"
+                },
+                {
+                  "value": "public_company_limited_by_guarantee",
+                  "label": "Public Company Limited by Guarantee"
+                },
+                {
+                  "value": "public_company_listed",
+                  "label": "Public Company (Listed)"
+                },
+                {
+                  "value": "public_company_non_listed",
+                  "label": "Public Company (Non-Listed)"
+                },
+                {
+                  "value": "variable_capital_company",
+                  "label": "Variable Capital Company"
+                },
+                {
+                  "value": "others",
+                  "label": "Others"
+                }
+              ],
+              "validations": [
+                "required"
+              ],
+              "triggers": [
+                {
+                  "targetField": "doesHavePaidUpCapital",
+                  "updateWhen": "any",
+                  "updatedValue": true
+                },
+                {
+                  "targetField": "doesHavePaidUpCapital",
+                  "updateWhen": "variable_capital_company",
+                  "updatedValue": false
+                }
+              ]
+            },
+            {
+              "id": "otherTypes",
+              "type": "conditional",
+              "enableWhen": "capacity",
+              "dependsOn": "corporationType",
+              "showWhen": "others",
+              "fields": [
+                {
+                  "id": "otherCorporationTypes",
+                  "type": "text",
+                  "label": "Other Corporation",
+                  "placeholder": "Enter Other Corporation",
+                  "required": true,
+                  "validations": [
+                    "required"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "serviceProvidersAddress",
+              "type": "radio",
+              "label": "Registered Address",
+              "options": [
+                {
+                  "value": "own",
+                  "label": "Own Address"
+                },
+                {
+                  "value": "serciceProvider",
+                  "label": "Service Provider (InCorp Global - Singapore)"
+                }
+              ],
+              "triggers": [
+                {
+                  "targetField": "sameAsRegisterAddress",
+                  "updateWhen": "serciceProvider",
+                  "updatedValue": false
+                },
+                {
+                  "targetField": "sameAsServiceProviderRegisterAddress",
+                  "updateWhen": "own",
+                  "updatedValue": false
+                },
+                {
+                  "targetField": "principleAddressDetails",
+                  "updateWhen": "serciceProvider",
+                  "updatedValue": ""
+                },
+                {
+                  "targetField": "principleAddressDetails",
+                  "updateWhen": "own",
+                  "updatedValue": ""
+                }
+              ],
+              "defaultValue": "own",
+              "required": true,
+              "validations": [
+                "required"
+              ]
+            },
+            {
+              "id": "registerAddress",
+              "type": "conditional",
+              "dependsOn": "serviceProvidersAddress",
+              "showWhen": "own",
+              "fields": [
+                {
+                  "id": "registeredOfficeAddress",
+                  "type": "address",
+                  "label": "Address of Registered Office",
+                  "placeholder": "123 Business Street, #01-01, Singapore 123456",
+                  "triggers": [
+                    {
+                      "targetField": "principleAddressDetails",
+                      "dependsOn": "sameAsRegisterAddress",
+                      "updateWhen": true,
+                      "updatedValue": "registeredOfficeAddress",
+                      "formDataValue": true
+                    }
+                  ],
+                  "required": true,
+                  "validations": [
+                    "required"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "serviceProviderRegisterAddress",
+              "type": "conditional",
+              "dependsOn": "serviceProvidersAddress",
+              "showWhen": "serciceProvider",
+              "fields": [
+                {
+                  "id": "serviceProviderRegisteredAddress",
+                  "type": "address",
+                  "encryptValue": true,
+                  "readOnly": true,
+                  "label": "Address of Registered Office",
+                  "placeholder": "123 Business Street, #01-01, Singapore 123456",
+                  "checkValueUpdate": {
+                    "checkFor": "sameAsServiceProviderRegisterAddress",
+                    "checkIf": true,
+                    "updateFields": "principleAddressDetails"
+                  },
+                  "required": true,
+                  "defaultValue": {
+                    "displayName": {
+                      "text": "CITY HOUSE"
+                    },
+                    "formattedAddress": "36 ROBINSON ROAD CITY HOUSE SINGAPORE 068877",
+                    "addressLine1": "36",
+                    "addressLine2": "ROBINSON ROAD",
+                    "district": "#20-01",
+                    "city": "CITY HOUSE",
+                    "zipCode": "068877",
+                    "countryCode": "SG",
+                    "country": "Singapore",
+                    "address": "36, ROBINSON ROAD, CITY HOUSE, #20-01, Singapore, 068877"
+                  },
+                  "validations": [
+                    "required"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "sameAsRegisterAddressDetails",
+              "type": "conditional",
+              "dependsOn": "serviceProvidersAddress",
+              "showWhen": "own",
+              "fields": [
+                {
+                  "id": "sameAsRegisterAddress",
+                  "type": "boolean",
+                  "triggers": [
+                    {
+                      "targetField": "principleAddressDetails",
+                      "updateWhen": true,
+                      "updatedValue": "registeredOfficeAddress",
+                      "formDataValue": true
+                    },
+                    {
+                      "targetField": "principleAddressDetails",
+                      "updateWhen": false,
+                      "updatedValue": "",
+                      "formDataValue": false
+                    }
+                  ],
+                  "label": "Is the Principal Place of Business Address the same as the Registered Address?",
+                  "validations": [
+                    "required"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "principleAddressDetails",
+              "type": "address",
+              "encryptValue": true,
+              "label": "Principal Place of Business",
+              "copyWhen": "sameAsServiceProviderRegisterAddress",
+              "copyFrom": "serviceProviderRegisteredAddress",
+              "placeholder": "456 Corporate Plaza, #05-10, Singapore 654321",
+              "required": true
+            },
+            {
+              "id": "FormerDateDetails",
+              "type": "conditional",
+              "dependsOn": "incorporationType",
+              "showWhen": "existing",
+              "fields": [
+                {
+                  "id": "placeOfRegistration",
+                  "type": "placeSearch",
+                  "label": "Place of Registration",
+                  "placeholder": "Enter Place of Registration",
+                  "enableWhen": "capacity",
+                  "searchable": true,
+                  "validations": [
+                    "required"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "FormerDateDetails",
+              "type": "conditional",
+              "dependsOn": "incorporationType",
+              "showWhen": "existing",
+              "fields": [
+                {
+                  "id": "registrationDate",
+                  "type": "date",
+                  "encryptValue": true,
+                  "label": "Date of Registration",
+                  "placeholder": "DD/MM/YYYY",
+                  "required": true,
+                  "validations": [
+                    "required",
+                    "pastDate"
+                  ],
+                  "dateOnly": true
+                }
+              ]
+            },
+            {
+              "id": "industryCodeValues",
+              "type": "toggleFields",
+              "required": true,
+              "header": "Singapore Standard Industrial Classification",
+              "label": "Industry Code (SSIC)",
+              "referenceUrl": "https://www.singstat.gov.sg/standard-classifications/national-classifications/singapore-standard-industrial-classification-ssic",
+              "description": "about SSIC",
+              "disableGridView": true,
+              "navPills": [
+                {
+                  "id": "primaryIndustryCode",
+                  "label": "Primary Industry Code"
+                },
+                {
+                  "id": "secondaryIndustryCode",
+                  "label": "Secondary Industry Code"
+                }
+              ],
+              "fields": [
+                {
+                  "id": "primaryIndustryCode",
+                  "itemFields": [
+                    {
+                      "id": "primaryIndustryCodeOption",
+                      "type": "select",
+                      "label": "Primary Industry Code",
+                      "placeholder": "Select primary Industry Code",
+                      "pagination": true,
+                      "searchOptions": {
+                        "endpoint": "/api/v1/industry-code/search",
+                        "debounceMs": 500,
+                        "minSearchLength": 1
+                      },
+                      "options": "api:v1/industry-code",
+                      "searchable": true,
+                      "validations": [
+                        "required"
+                      ]
+                    },
+                    {
+                      "id": "primaryBusinessDescription",
+                      "type": "textarea",
+                      "required": true,
+                      "layout": "row",
+                      "label": " Intended activities of the Client Entity under this industry code",
+                      "placeholder": "Please enter the intended activities of the company under this industry code"
+                    }
+                  ]
+                },
+                {
+                  "id": "secondaryIndustryCode",
+                  "itemFields": [
+                    {
+                      "id": "secondaryIndustryCodeOption",
+                      "type": "select",
+                      "label": "Secondary Industry Code",
+                      "placeholder": "Select secondary Industry Code",
+                      "pagination": true,
+                      "searchOptions": {
+                        "endpoint": "/api/v1/industry-code/search",
+                        "debounceMs": 500,
+                        "minSearchLength": 1
+                      },
+                      "options": "api:v1/industry-code",
+                      "searchable": true
+                    },
+                    {
+                      "id": "secondaryBusinessDescription",
+                      "type": "textarea",
+                      "required": false,
+                      "label": " Intended activities of the Client Entity under this industry code",
+                      "placeholder": "Please enter the intended activities of the company under this industry code"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "purposeAndNatureOfBusiness",
+              "type": "multiSelect",
+              "searchable": false,
+              "label": "Purpose and Intended Nature of Business Relationship with Ascentium Singapore",
+              "options": [
+                {
+                  "label": "To appoint an Ascentium Singapore Entity or employee as company secretary",
+                  "value": "To appoint an Ascentium Singapore Entity or employee as company secretary",
+                  "instruction": [
+                    {
+                      "title": "Company Secretary Appointment",
+                      "type": "info",
+                      "content": "To serve as Company Secretary"
+                    }
+                  ]
+                },
+                {
+                  "label": "To appoint Ascentium Singapore employee as nominee director",
+                  "value": "To appoint Ascentium Singapore employee as nominee director"
+                },
+                {
+                  "label": "To engage Ascentium Singapore for accounting and bookkeeping services",
+                  "value": "To engage Ascentium Singapore for accounting and bookkeeping services"
+                },
+                {
+                  "label": "To engage Ascentium Singapore for corporate secretarial services",
+                  "value": "To engage Ascentium Singapore for corporate secretarial services",
+                  "instruction": [
+                    {
+                      "title": "Corporate Secretarial Services",
+                      "type": "info",
+                      "content": "To provide corporate secretarial support. These services include: ",
+                      "list": [
+                        "Preparing and filing statutory documents such as resolutions, annual returns, and changes in company particulars",
+                        "Maintaining and updating statutory registers (e.g., register of members, directors, secretaries)",
+                        "Drafting board and shareholder resolutions and meeting minutes,- Monitoring filing deadlines and ensuring regulatory compliance",
+                        "Providing guidance on corporate governance best practices and regulatory developments"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "To engage Ascentium Singapore for tax advisory and compliance services",
+                  "value": "To engage Ascentium Singapore for tax advisory and compliance services"
+                },
+                {
+                  "label": "To incorporate or register a business entity through Ascentium Singapore",
+                  "value": "To incorporate or register a business entity through Ascentium Singapore"
+                },
+                {
+                  "label": "To use registered office address or business correspondence services",
+                  "value": "To use registered office address or business correspondence services"
+                },
+                {
+                  "label": "All of the Above",
+                  "value": "all_the_above"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "mobileNumber",
+              "type": "phoneNumber",
+              "layout": "row",
+              "encryptValue": true,
+              "label": "Contact Number",
+              "required": false
+            },
+            {
+              "id": "contactEmail",
+              "type": "email",
+              "layout": "row",
+              "encryptValue": true,
+              "label": "Email Address",
+              "required": false
+            },
+            {
+              "id": "corporateWebsite",
+              "type": "url",
+              "label": "Corporate Website (if any)",
+              "placeholder": "https://www.yourcompany.com",
+              "required": false,
+              "validations": [
+                "url"
+              ]
+            },
+            {
+              "id": "doesHavePaidUpCapitalDetails",
+              "type": "conditional",
+              "dependsOn": "incorporationType",
+              "showWhen": "existing",
+              "fields": [
+                {
+                  "id": "doesHavePaidUpCapital",
+                  "type": "boolean",
+                  "label": "Does the Entity has Paid-Up Capital",
+                  "defaultValue": true,
+                  "required": false,
+                  "regexValid": {
+                    "fieldId": "uen",
+                    "regex": "^T[0-9]{2}VC[0-9]{4}[A-Z](-SF[0-9]{3})?$"
+                  },
+                  "conditionalHidden": [
+                    {
+                      "dependsOn": "corporationType",
+                      "formDataValue": false,
+                      "hideWhen": "variable_capital_company"
+                    }
+                  ]
+                }
+              ],
+              "regexValid": {
+                "fieldId": "uen",
+                "regex": "^T[0-9]{2}VC[0-9]{4}[A-Z](-SF[0-9]{3})?$"
+              }
+            },
+            {
+              "id": "paidUpCapital",
+              "type": "conditional",
+              "dependsOn": "corporationType",
+              "hideWhen": "variable_capital_company",
+              "showWhen": "any",
+              "fields": [
+                {
+                  "id": "paidUpCapital",
+                  "type": "array",
+                  "hidetotal": true,
+                  "label": "Paid-Up Capital",
+                  "ctaText": "Add",
+                  "encryptValue": true,
+                  "itemFields": [
+                    {
+                      "id": "currency",
+                      "type": "select",
+                      "label": "Currency",
+                      "showDisplayName": true,
+                      "displayOrder": 1,
+                      "layout": "row",
+                      "options": "api:fetch-countries?currency=true",
+                      "defaultValue": "Singapore Dollar",
+                      "placeholder": "Select currency",
+                      "required": true
+                    },
+                    {
+                      "id": "shareClass",
+                      "type": "select",
+                      "showDisplayName": true,
+                      "displayOrder": 2,
+                      "layout": "row",
+                      "options": [
+                        {
+                          "value": "Ordinary",
+                          "label": "Ordinary"
+                        },
+                        {
+                          "value": "Preference",
+                          "label": "Preference"
+                        }
+                      ],
+                      "label": "Share Class",
+                      "placeholder": "Enter Share Class",
+                      "required": true
+                    },
+                    {
+                      "id": "totalShares",
+                      "type": "number",
+                      "showDisplayName": true,
+                      "displayOrder": 3,
+                      "label": "Number of Shares",
+                      "className": "text-right",
+                      "placeholder": "Enter Total number of Shares",
+                      "required": true
+                    },
+                    {
+                      "id": "issuedShareCapital",
+                      "type": "number",
+                      "showDisplayName": true,
+                      "displayOrder": 4,
+                      "layout": "row",
+                      "className": "text-right",
+                      "label": "Issued Share Capital",
+                      "placeholder": "Enter Issued Share Capital",
+                      "internalConditionalRequired": true,
+                      "requiredWhen": {
+                        "dependsOn": "incorporationType",
+                        "when": "existing"
+                      }
+                    },
+                    {
+                      "id": "paidUpShareCapital",
+                      "type": "number",
+                      "showDisplayName": true,
+                      "displayOrder": 5,
+                      "layout": "row",
+                      "className": "text-right",
+                      "label": "Paid-Up Share Capital",
+                      "placeholder": "Enter Paid-Up Share Capital",
+                      "internalConditionalRequired": true,
+                      "requiredWhen": {
+                        "dependsOn": "incorporationType",
+                        "when": "existing"
+                      }
+                    }
+                  ],
+                  "conditionalRequired": true,
+                  "requiredWhen": "doesHavePaidUpCapital",
+                  "showWhen": true
+                }
+              ]
+            },
+            {
+              "id": "tradingNames",
+              "type": "text",
+              "label": " Trading Name(s) (if applicable) of the Client Entity",
+              "required": false
+            },
+            {
+              "id": "FormerDateDetails",
+              "type": "conditional",
+              "dependsOn": "incorporationType",
+              "showWhen": "existing",
+              "fields": [
+                {
+                  "id": "formerNames",
+                  "type": "array",
+                  "label": "Former Name(s) (if applicable)",
+                  "ctaText": "Add",
+                  "notFoundText": "No Former Names Found",
+                  "required": false,
+                  "disabled": true,
+                  "itemFields": [
+                    {
+                      "id": "formerName",
+                      "type": "text",
+                      "label": "Former name",
+                      "disableGridView": true,
+                      "placeholder": "Old Company Name Pte Ltd",
+                      "required": true
+                    },
+                    {
+                      "id": "effectiveDate",
+                      "type": "date",
+                      "label": "Effective date",
+                      "placeholder": "DD/MM/YYYY",
+                      "required": true,
+                      "validations": [
+                        "pastDate"
+                      ],
+                      "dateOnly": true
+                    }
+                  ],
+                  "description": "Previous legal names of the entity"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "business_operations_screen_v1",
+          "name": "Entity/Corporation Information(Contd.) - Part B",
+          "hideName": false,
+          "path": "business-operations",
+          "component": "Entity_Information_Part_B",
+          "required": true,
+          "stickyNotes": {
+            "instruction": [
+              {
+                "title": "Source of Funding",
+                "type": "info",
+                "content": "This helps us understand the origin of funds used for incorporation and ongoing operations."
+              },
+              {
+                "title": "External Auditors",
+                "type": "info",
+                "content": "Information about any third-party auditors appointed by the company to review its financial statements."
+              }
+            ]
+          },
+          "formFields": [
+            {
+              "id": "specifyFundsSource",
+              "type": "multiSelect",
+              "selectedKey": {
+                "singular": "Source",
+                "plural": "Sources"
+              },
+              "searchable": false,
+              "label": "Source of Funding",
+              "options": [
+                {
+                  "label": "Business income",
+                  "value": "Business income"
+                },
+                {
+                  "label": "Investment by Beneficial Owner/ Partner",
+                  "value": "Investment by Beneficial Owner/ Partner"
+                },
+                {
+                  "label": "Investment earnings",
+                  "value": "Investment earnings"
+                },
+                {
+                  "label": "Personal savings",
+                  "value": "Personal savings"
+                },
+                {
+                  "label": "Related party financing",
+                  "value": "Related party financing"
+                },
+                {
+                  "label": "Third party financing",
+                  "value": "Third party financing"
+                }
+              ],
+              "description": "In relation to business activities and capital for the Client Entity",
+              "placeholder": "Enter Source of Funding",
+              "required": true,
+              "validations": [
+                "required"
+              ]
+            },
+            {
+              "id": "sourceOfFundingExplaination",
+              "type": "textarea",
+              "label": "Please provide additional details on the source of funding"
+            },
+            {
+              "id": "otherCountriesOperation",
+              "selectedKey": {
+                "singular": "Country",
+                "plural": "Countries"
+              },
+              "type": "multiSelect",
+              "label": "Other Country(ries) (if any) in which Business Activities are Undertaking/will be Undertaken ",
+              "placeholder": "Select Countries",
+              "required": true,
+              "defaultValue": [
+                "Singapore"
+              ],
+              "options": "api:fetch-countries",
+              "searchable": true
+            },
+            {
+              "id": "clientPrincipalCountries",
+              "type": "multiSelect",
+              "selectedKey": {
+                "singular": "Country",
+                "plural": "Countries"
+              },
+              "label": "Countries where the Principal Clients of the Client Entity are Located ",
+              "placeholder": "Select Countries",
+              "defaultValue": [
+                "Singapore"
+              ],
+              "required": true,
+              "options": "api:fetch-countries",
+              "searchable": true,
+              "validations": [
+                "required"
+              ]
+            },
+            {
+              "id": "reasonForSgIncorporation",
+              "type": "multiSelect",
+              "label": "Reason for its initial Incorporation",
+              "conditionalLabel": [
+                {
+                  "dependedOn": "incorporationType",
+                  "showWhen": "existing",
+                  "label": "Reason for its initial Incorporation"
+                },
+                {
+                  "dependedOn": "incorporationType",
+                  "showWhen": "new",
+                  "label": "Reason for Incorporating the Client Entity in Singapore"
+                }
+              ],
+              "placeholder": "Choose the reason(s)",
+              "options": [
+                {
+                  "label": "Access to regional markets",
+                  "value": "Access to regional markets"
+                },
+                {
+                  "label": "Availability of skilled workforce",
+                  "value": "Availability of skilled workforce"
+                },
+                {
+                  "label": "Common law jurisdiction",
+                  "value": "Common law jurisdiction"
+                },
+                {
+                  "label": "Ease of doing business",
+                  "value": "Ease of doing business"
+                },
+                {
+                  "label": "Favourable tax environment",
+                  "value": "Favourable tax environment"
+                },
+                {
+                  "label": "Group strategic decision",
+                  "value": "Group strategic decision"
+                },
+                {
+                  "label": "Operational efficiency and cost optimisation",
+                  "value": "Operational efficiency and cost optimisation"
+                },
+                {
+                  "label": "Proximity to key clients or operations",
+                  "value": "Proximity to key clients or operations"
+                },
+                {
+                  "label": "Regulatory preference or licensing requirements",
+                  "value": "Regulatory preference or licensing requirements"
+                },
+                {
+                  "label": "Requirement by investors or stakeholders",
+                  "value": "Requirement by investors or stakeholders"
+                },
+                {
+                  "label": "Others (please specify)",
+                  "value": "others"
+                }
+              ],
+              "required": true,
+              "validation": [
+                "required"
+              ]
+            },
+            {
+              "id": "otherReasonForExistingSgIncorporationDetails",
+              "type": "conditional",
+              "dependsOn": "reasonForSgIncorporation",
+              "showWhen": "others",
+              "fields": [
+                {
+                  "id": "otherReasonForExistingSgIncorporationDetails",
+                  "label": "Other reasons for incorporation",
+                  "type": "text",
+                  "placeholder": "Other reasons",
+                  "required": true,
+                  "validation": [
+                    "required"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "stockValues",
+              "type": "conditional",
+              "dependsOn": "incorporationType",
+              "showWhen": "existing",
+              "fields": [
+                {
+                  "id": "stockCodeValues",
+                  "type": "array",
+                  "hidetotal": true,
+                  "label": "Stock Code and Name and Country of Stock Exchange",
+                  "hintText": "In case the Client Entity is a listed entity",
+                  "description": "In case the Client Entity is a listed entity",
+                  "notFoundText": "Please add Stock Code and Name and Country of Stock Exchange​",
+                  "ctaText": "Add",
+                  "maxItems": 1,
+                  "itemFields": [
+                    {
+                      "id": "stockCode",
+                      "type": "text",
+                      "label": "Stock Code",
+                      "layout": "row",
+                      "required": true
+                    },
+                    {
+                      "id": "nameOfStockExchange",
+                      "type": "text",
+                      "layout": "row",
+                      "label": "Name of Stock Exchange",
+                      "required": true
+                    },
+                    {
+                      "id": "stockCountry",
+                      "type": "select",
+                      "label": "Country where Stock Exchange is located",
+                      "placeholder": "Select country",
+                      "required": true,
+                      "options": "api:fetch-countries",
+                      "searchable": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "licenseValues",
+              "type": "conditional",
+              "dependsOn": "incorporationType",
+              "showWhen": "existing",
+              "fields": [
+                {
+                  "id": "licenseDetails",
+                  "type": "array",
+                  "hidetotal": true,
+                  "hintText": "In case the Client Entity is a regulated/licensed entity",
+                  "label": "License No. and Name and Country where Regulator is Located",
+                  "description": "In case the Client Entity is a regulated/licensed entity",
+                  "notFoundText": "Please add License No. and Name and Country where the Regulator is located",
+                  "ctaText": "Add",
+                  "maxItems": 1,
+                  "itemFields": [
+                    {
+                      "id": "licenseNo",
+                      "type": "text",
+                      "label": "License No",
+                      "layout": "row",
+                      "required": true
+                    },
+                    {
+                      "id": "regulatorName",
+                      "type": "text",
+                      "layout": "row",
+                      "label": "Name of Regulator",
+                      "required": true
+                    },
+                    {
+                      "id": "regulatorCountry",
+                      "type": "select",
+                      "label": "Country where Regulator is located",
+                      "placeholder": "Select country",
+                      "required": true,
+                      "options": "api:fetch-countries",
+                      "searchable": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "otherAscentiumOffices",
+              "type": "multiSelect",
+              "label": "List Any Other Ascentium Offices (If Known) also Serving You or Your Group",
+              "options": [
+                {
+                  "label": "Ascentium Australia",
+                  "value": "Ascentium Australia"
+                },
+                {
+                  "label": "Ascentium Hong Kong",
+                  "value": "Ascentium Hong Kong"
+                },
+                {
+                  "label": "Ascentium India",
+                  "value": "Ascentium India"
+                },
+                {
+                  "label": "Ascentium Indonesia",
+                  "value": "Ascentium Indonesia"
+                },
+                {
+                  "label": "Ascentium International Hong Kong",
+                  "value": "Ascentium International Hong Kong"
+                },
+                {
+                  "label": "Ascentium International Singapore",
+                  "value": "Ascentium International Singapore"
+                },
+                {
+                  "label": "Ascentium Malaysia",
+                  "value": "Ascentium Malaysia"
+                },
+                {
+                  "label": "Ascentium Philippines",
+                  "value": "Ascentium Philippines"
+                },
+                {
+                  "label": "Ascentium Singapore",
+                  "value": "Ascentium Singapore"
+                },
+                {
+                  "label": "Ascentium Vietnam",
+                  "value": "Ascentium Vietnam"
+                },
+                {
+                  "label": "McCabe Hong Kong",
+                  "value": "McCabe Hong Kong"
+                }
+              ],
+              "placeholder": "",
+              "required": false
+            },
+            {
+              "id": "financialYearEnd",
+              "type": "date",
+              "encryptValue": true,
+              "label": "Financial Year-End",
+              "conditionalLabel": [
+                {
+                  "dependedOn": "incorporationType",
+                  "showWhen": "existing",
+                  "label": "Financial Year-End"
+                },
+                {
+                  "dependedOn": "incorporationType",
+                  "showWhen": "new",
+                  "label": "Intended Financial Year-End"
+                }
+              ],
+              "placeholder": "DD/MM/YYYY",
+              "required": true,
+              "minDateRequiredWhen": "incorporationType",
+              "minDateRequiredWhenValue": "new",
+              "minDate": "today",
+              "layout": "row",
+              "validations": [
+                "required"
+              ],
+              "dateOnly": true
+            },
+            {
+              "id": "externalAuditors",
+              "type": "text",
+              "layout": "row",
+              "label": "External Auditors (if applicable)",
+              "placeholder": "e.g. KPMG Singapore",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "individual-information",
+      "name": "Particulars of All Connected Parties",
+      "order": 3,
+      "description": "Capital structure and Individual information",
+      "screens": [
+        {
+          "id": "individual_information_v1",
+          "path": "individual-info",
+          "name": "Particulars of All Connected Parties",
+          "description": "Select Directors/BO as Shareholders or Add New Shareholders",
+          "component": "Connected_Parties",
+          "screenDescription": [
+            {
+              "title": "Directors, Officers, Authorised Representatives, and / or Beneficial Owner",
+              "type": "array",
+              "content": [
+                "Particulars of Directors, Officers, Authorised Representatives, and / or Beneficial Owners1 (BOs) of the Client Entity, including identification of the natural persons who: (a) ultimately own all assets or undertakings of the body corporate; (b) have ultimate control or ultimate effective control over the body corporate; or (c) have executive authority in the body corporate, or in equivalent or similar positions ",
+                "Please provide information on the immediate corporate shareholder, all BOs and an organisation chart (for multi-layers holding structure)"
+              ]
+            }
+          ],
+          "importantNote": "Please ensure email IDs are entered accurately as they will be used to trigger eKYC if applicable",
+          "stickyNotes": {
+            "title": "More about BO",
+            "instruction": [
+              {
+                "title": "Beneficial Owner (BO)",
+                "type": "info",
+                "content": "Beneficial Owners are the natural persons who",
+                "list": [
+                  "Ultimately owns all (alone or together with other BOs) of the assets or undertakings of the body corporate",
+                  "Has ultimate control or ultimate effective control over the body corporate",
+                  "Has executive authority (e.g. Directors, Managing Directors, Partners, Chief Executive Officers, etc) in the body corporate, or in equivalent or similar positions"
+                ]
+              }
+            ]
+          },
+          "required": true,
+          "formFields": [
+            {
+              "id": "officerDetails",
+              "type": "connectedParties",
+              "disableGridView": true,
+              "encryptValue": true,
+              "dependedOn": "directorDetails",
+              "notFoundText": "No Connected Parties Found",
+              "ctaText": "Add Connected Party",
+              "required": true,
+              "auditEvents": {
+                "eventName": "Connected_Party_Added"
+              },
+              "validations": [
+                "required"
+              ],
+              "label": "Particulars of All Connected Parties",
+              "description": "Manage personal and corporate shareholders with their shareholding details",
+              "itemValidations": [
+                {
+                  "type": "unique",
+                  "key": "email",
+                  "respectAcraStatus": true,
+                  "message": "Officer email addresses must be unique"
+                }
+              ],
+              "tabFields": {
+                "personal": [
+                  {
+                    "id": "addClientAdmin",
+                    "type": "boolean",
+                    "label": "Copy individual details entered at the beginning of the form",
+                    "required": false,
+                    "defaultValue": false,
+                    "conditionalDisabled": [
+                      {
+                        "dependsOn": "existingUserFetch",
+                        "disableWhen": true
+                      },
+                      {
+                        "dependsOn": "isNewShareholder",
+                        "disableWhen": false
+                      }
+                    ]
+                  },
+                  {
+                    "id": "relationship",
+                    "type": "select",
+                    "showDisplayName": true,
+                    "label": "Role",
+                    "layout": "row",
+                    "placeholder": "Select Role",
+                    "required": true,
+                    "passInstanceId": true,
+                    "options": [
+                      {
+                        "label": "Director",
+                        "value": "Director"
+                      },
+                      {
+                        "label": "Shareholder",
+                        "value": "Shareholder"
+                      },
+                      {
+                        "label": "Beneficial Owner (BO)",
+                        "value": "Beneficial Owner"
+                      }
+                    ],
+                    "parentId": "directorDetails",
+                    "validations": [
+                      "required"
+                    ],
+                    "conditionalRenderFields": [
+                      {
+                        "dependedOn": "relationship",
+                        "showWhen": "Director",
+                        "fields": [
+                          {
+                            "id": "isDirectorAndBo",
+                            "type": "boolean",
+                            "layout": "row",
+                            "label": "Is the Director also an Beneficial Owner (BO)?",
+                            "required": false
+                          }
+                        ]
+                      },
+                      {
+                        "dependedOn": "relationship",
+                        "showWhen": "Beneficial Owner",
+                        "fields": [
+                          {
+                            "id": "isBoAndDirector",
+                            "type": "boolean",
+                            "layout": "row",
+                            "label": "Is this Beneficial Owner (BO) also an Director?",
+                            "required": false
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "boTypes",
+                    "type": "conditional",
+                    "dependsOn": "relationship",
+                    "showWhen": "Beneficial Owner",
+                    "fields": [
+                      {
+                        "id": "boTypes",
+                        "type": "select",
+                        "label": "Type of BO",
+                        "layout": "row",
+                        "placeholder": "Select BO Types",
+                        "required": true,
+                        "passInstanceId": true,
+                        "options": [
+                          {
+                            "label": "Ultimately own all (alone or together with other BOs) the assets or undertakings of the body corporate",
+                            "value": "ultimatelyOwnAllAssets"
+                          },
+                          {
+                            "label": "Person having ultimate control or ultimate effective control over the body corporate",
+                            "value": "ultimateControl"
+                          },
+                          {
+                            "label": "Person having executive authority in the body corporate",
+                            "value": "executiveAuthority"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "boTypesForDirector",
+                    "type": "conditional",
+                    "dependsOn": "isDirectorAndBo",
+                    "showWhen": true,
+                    "fields": [
+                      {
+                        "id": "boTypes",
+                        "type": "select",
+                        "label": "Type of BO",
+                        "layout": "row",
+                        "placeholder": "Select BO Types",
+                        "required": true,
+                        "passInstanceId": true,
+                        "options": [
+                          {
+                            "label": "Ultimately own all (alone or together with other BOs) the assets or undertakings of the body corporate",
+                            "value": "ultimatelyOwnAllAssets"
+                          },
+                          {
+                            "label": "Person having ultimate control or ultimate effective control over the body corporate",
+                            "value": "ultimateControl"
+                          },
+                          {
+                            "label": "Person having executive authority in the body corporate",
+                            "value": "executiveAuthority"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "email",
+                    "type": "email",
+                    "label": "Email Address",
+                    "conditionalRequired": true,
+                    "requiredWhen": "isInActiveParty",
+                    "showConditionalDescription": {
+                      "dependsOn": "relationship",
+                      "showWhen": [
+                        "Director",
+                        "Beneficial Owner"
+                      ],
+                      "value": "Individual eKYC verification link will be sent to this email address"
+                    },
+                    "ctaAction": {
+                      "show": true,
+                      "name": "Fetch User",
+                      "loginType": "dealOwner",
+                      "action": "/v1/check-user"
+                    },
+                    "uniqueValue": true,
+                    "layout": "row",
+                    "placeholder": "Enter Email Address",
+                    "required": true,
+                    "validations": [
+                      "required",
+                      "email"
+                    ]
+                  },
+                  {
+                    "id": "fullName",
+                    "restrictSpecialCharacters": false,
+                    "type": "text",
+                    "label": "Full Name",
+                    "description": "Enter full name as per your identity document",
+                    "placeholder": "Enter Full Name",
+                    "layout": "row",
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "isAliasPresent",
+                    "type": "radio",
+                    "label": "Do you have an alias?",
+                    "required": true,
+                    "layout": "row",
+                    "defaultValue": "No",
+                    "options": [
+                      {
+                        "value": "Yes",
+                        "label": "Yes"
+                      },
+                      {
+                        "value": "No",
+                        "label": "No"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "aliasField",
+                    "type": "conditional",
+                    "dependsOn": "isAliasPresent",
+                    "showWhen": "Yes",
+                    "fields": [
+                      {
+                        "id": "alias",
+                        "type": "text",
+                        "label": "Alias",
+                        "layout": "row",
+                        "required": true,
+                        "validations": [
+                          "required"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "isInActiveParty",
+                    "type": "conditional",
+                    "dependsOn": "acraFetched",
+                    "showWhen": true,
+                    "fields": [
+                      {
+                        "id": "isInActiveConnectedParty",
+                        "type": "boolean",
+                        "label": "Is this individual an outgoing Connected Party?",
+                        "layout": "row",
+                        "defaultValue": false
+                      }
+                    ]
+                  },
+                  {
+                    "id": "gender",
+                    "conditionalRequired": true,
+                    "requiredWhen": "isInActiveParty",
+                    "type": "radio",
+                    "label": "Gender",
+                    "required": true,
+                    "options": [
+                      {
+                        "value": "Male",
+                        "label": "Male"
+                      },
+                      {
+                        "value": "Female",
+                        "label": "Female"
+                      }
+                    ],
+                    "validations": [
+                      "required"
+                    ],
+                    "layout": "row"
+                  },
+                  {
+                    "id": "dateOfBirth",
+                    "type": "date",
+                    "conditionalRequired": true,
+                    "requiredWhen": "isInActiveParty",
+                    "label": "Date of Birth",
+                    "placeholder": "DD/MM/YYYY",
+                    "required": true,
+                    "layout": "row",
+                    "validations": [
+                      "required",
+                      "pastDate",
+                      "yearLimit:20"
+                    ],
+                    "dateOnly": true
+                  },
+                  {
+                    "id": "placeOfBirth",
+                    "type": "placeSearch",
+                    "conditionalRequired": true,
+                    "requiredWhen": "isInActiveParty",
+                    "label": "Place of Birth",
+                    "placeholder": "Enter Place of Birth",
+                    "required": true,
+                    "searchable": true,
+                    "layout": "row",
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "nationality",
+                    "type": "select",
+                    "label": "Nationality",
+                    "placeholder": "Select Nationality",
+                    "required": true,
+                    "layout": "row",
+                    "options": "api:fetch-countries?nationality=true",
+                    "defaultValue": "Singaporean",
+                    "searchable": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "residentialAddress",
+                    "type": "address",
+                    "label": "Residential Address",
+                    "checkValueUpdate": {
+                      "checkFor": "sameAsResidentialAddress",
+                      "checkIf": true,
+                      "updateFields": "contactAddressDetails"
+                    },
+                    "placeholder": "123 Business Street, #01-01, Singapore 123456",
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "sameAsResidentialAddress",
+                    "type": "boolean",
+                    "checkValueUpdate": {
+                      "checkIf": true,
+                      "updateFields": "contactAddressDetails",
+                      "updateFrom": "residentialAddress"
+                    },
+                    "label": "Is Contact Address same as Residential Address?",
+                    "conditionalRequired": true,
+                    "requiredWhen": "isInActiveParty",
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "contactAddressDetails",
+                    "type": "address",
+                    "copyWhen": "sameAsResidentialAddress",
+                    "copyFrom": "residentialAddress",
+                    "conditionalRequired": true,
+                    "requiredWhen": "isInActiveParty",
+                    "label": "Contact Address",
+                    "placeholder": "456 Corporate Plaza, #05-10, Singapore 654321",
+                    "description": "If different from Residential Address",
+                    "required": true
+                  },
+                  {
+                    "id": "contactNumber",
+                    "type": "phoneNumber",
+                    "label": "Contact Number",
+                    "conditionalRequired": true,
+                    "requiredWhen": "isInActiveParty",
+                    "placeholder": "+65 9123 4567",
+                    "required": true,
+                    "layout": "row",
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "uniqueId",
+                    "type": "hierarchicalToggle",
+                    "enableWhen": "capacity",
+                    "conditionalRequired": true,
+                    "requiredWhen": "isInActiveParty",
+                    "label": "Identification Number",
+                    "required": true,
+                    "dependsOn": "nationality",
+                    "autoSelectWhen": {
+                      "fieldName": "nationality",
+                      "fieldValue": "Singaporean",
+                      "selectStep": "citizenshipCheck",
+                      "selectOption": "yes"
+                    },
+                    "defaultValue": {
+                      "citizenshipCheck": "yes",
+                      "nric": {
+                        "nricNumber": ""
+                      }
+                    },
+                    "steps": [
+                      {
+                        "id": "citizenshipCheck",
+                        "label": "Are you a Singapore Citizen or PR?",
+                        "required": false,
+                        "yesOption": {
+                          "label": "NRIC Number",
+                          "dataKey": "nric",
+                          "fields": [
+                            {
+                              "id": "nricNumber",
+                              "type": "text",
+                              "label": "NRIC Number",
+                              "placeholder": "Enter NRIC number (e.g., S1234567A)",
+                              "required": true,
+                              "validations": [
+                                "required",
+                                "regex:^[STFGM]\\d{7}[A-Z]$"
+                              ]
+                            }
+                          ]
+                        },
+                        "noOption": {
+                          "label": "Non-Citizen/Non-PR",
+                          "nextStep": "employmentStatus"
+                        }
+                      },
+                      {
+                        "id": "employmentStatus",
+                        "label": "Do you have a Singapore Employment Pass (FIN)?",
+                        "description": "For non-citizens working in Singapore",
+                        "required": true,
+                        "yesOption": {
+                          "label": "FIN Number",
+                          "dataKey": "fin",
+                          "fields": [
+                            {
+                              "id": "finNumber",
+                              "type": "text",
+                              "label": "FIN Number",
+                              "placeholder": "Enter FIN number",
+                              "required": true,
+                              "validations": [
+                                "required",
+                                "regex:^[FGM]\\d{7}[A-Z]$"
+                              ]
+                            },
+                            {
+                              "id": "finIssueDate",
+                              "type": "date",
+                              "label": "FIN Issue Date",
+                              "placeholder": "DD/MM/YYYY",
+                              "required": true,
+                              "validations": [
+                                "required",
+                                "pastDate"
+                              ],
+                              "dateOnly": true
+                            },
+                            {
+                              "id": "finExpiryDate",
+                              "type": "date",
+                              "label": "FIN Expiry Date",
+                              "minDate": "today",
+                              "placeholder": "DD/MM/YYYY",
+                              "required": true,
+                              "validations": [
+                                "required"
+                              ],
+                              "dateOnly": true
+                            },
+                            {
+                              "id": "finEmployeer",
+                              "type": "text",
+                              "label": "FIN Employer",
+                              "placeholder": "Enter FIN employer",
+                              "required": false,
+                              "validations": [
+                                "required"
+                              ]
+                            },
+                            {
+                              "id": "passportNumber",
+                              "type": "text",
+                              "label": "Passport Number",
+                              "placeholder": "Enter passport number",
+                              "required": true,
+                              "validations": [
+                                "required",
+                                "regex:^[A-Z0-9]{6,9}$"
+                              ]
+                            },
+                            {
+                              "id": "passportIssueDate",
+                              "type": "date",
+                              "label": "Passport Issue Date",
+                              "placeholder": "DD/MM/YYYY",
+                              "required": true,
+                              "validations": [
+                                "required",
+                                "pastDate"
+                              ],
+                              "dateOnly": true
+                            },
+                            {
+                              "id": "passportExpiryDate",
+                              "type": "date",
+                              "label": "Passport Expiry Date",
+                              "minDate": "today",
+                              "placeholder": "DD/MM/YYYY",
+                              "required": true,
+                              "validations": [
+                                "required"
+                              ],
+                              "dateOnly": true
+                            },
+                            {
+                              "id": "passportCountry",
+                              "type": "select",
+                              "position": "top",
+                              "label": "Passport Country of Issue",
+                              "placeholder": "Select country",
+                              "required": true,
+                              "options": "api:fetch-countries",
+                              "searchable": true,
+                              "validations": [
+                                "required"
+                              ]
+                            }
+                          ]
+                        },
+                        "noOption": {
+                          "label": "Passport Number",
+                          "dataKey": "passport",
+                          "fields": [
+                            {
+                              "id": "passportNumber",
+                              "type": "text",
+                              "label": "Passport Number",
+                              "placeholder": "Enter passport number",
+                              "required": true,
+                              "validations": [
+                                "required",
+                                "regex:^[A-Z0-9]{6,9}$"
+                              ]
+                            },
+                            {
+                              "id": "passportIssueDate",
+                              "type": "date",
+                              "label": "Passport Issue Date",
+                              "placeholder": "DD/MM/YYYY",
+                              "required": true,
+                              "validations": [
+                                "required",
+                                "pastDate"
+                              ],
+                              "dateOnly": true
+                            },
+                            {
+                              "id": "passportExpiryDate",
+                              "type": "date",
+                              "label": "Passport Expiry Date",
+                              "minDate": "today",
+                              "placeholder": "DD/MM/YYYY",
+                              "required": true,
+                              "validations": [
+                                "required"
+                              ],
+                              "dateOnly": true
+                            },
+                            {
+                              "id": "passportCountry",
+                              "type": "select",
+                              "position": "top",
+                              "label": "Passport Country of Issue",
+                              "placeholder": "Select country",
+                              "required": true,
+                              "options": "api:fetch-countries",
+                              "searchable": true,
+                              "validations": [
+                                "required"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "residentialAddressDocument",
+                    "type": "fileUploadMultiple",
+                    "description": "All officially endorsed translated versions must be provided for any non-English documents, and we require certified documents.",
+                    "label": "Residential Address",
+                    "disableGridView": true,
+                    "placeholder": "Upload PDF, JPG, or PNG file (max 10MB)",
+                    "allowedTypes": [
+                      "pdf",
+                      "jpg",
+                      "png"
+                    ],
+                    "maxSize": 10,
+                    "title": "Proof of Residential Address",
+                    "desc": "Upload both front and back of recent address proof"
+                  },
+                  {
+                    "id": "singaporeNRIC",
+                    "type": "conditional",
+                    "dependsOn": "uniqueId",
+                    "showWhen": "nric",
+                    "fields": [
+                      {
+                        "id": "singaporeNRIC",
+                        "type": "fileUploadMultiple",
+                        "description": "All officially endorsed translated versions must be provided for any non-English documents, and we require certified documents.",
+                        "label": "Singapore NRIC",
+                        "disableGridView": true,
+                        "placeholder": "Upload PDF, JPG, or PNG file (max 10MB)",
+                        "allowedTypes": [
+                          "pdf",
+                          "jpg",
+                          "png"
+                        ],
+                        "maxSize": 10,
+                        "title": "Copy of Singapore NRIC",
+                        "desc": "Upload both front and back of Singapore NRIC copy."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "finDocument",
+                    "type": "conditional",
+                    "dependsOn": "uniqueId",
+                    "showWhen": "fin",
+                    "fields": [
+                      {
+                        "id": "finDocument",
+                        "type": "fileUploadMultiple",
+                        "description": "All officially endorsed translated versions must be provided for any non-English documents, and we require certified documents.",
+                        "label": "FIN Document",
+                        "disableGridView": true,
+                        "placeholder": "Upload PDF, JPG, or PNG file (max 10MB)",
+                        "allowedTypes": [
+                          "pdf",
+                          "jpg",
+                          "png"
+                        ],
+                        "maxSize": 10,
+                        "title": "Copy of FIN",
+                        "desc": "Upload both front and back of FIN copy."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "passportDocument",
+                    "type": "conditional",
+                    "dependsOn": "uniqueId",
+                    "showWhen": "fin",
+                    "fields": [
+                      {
+                        "id": "passportDocument",
+                        "type": "fileUploadMultiple",
+                        "description": "All officially endorsed translated versions must be provided for any non-English documents, and we require certified documents.",
+                        "label": "Passport Document",
+                        "disableGridView": true,
+                        "placeholder": "Upload PDF, JPG, or PNG file (max 10MB)",
+                        "allowedTypes": [
+                          "pdf",
+                          "jpg",
+                          "png"
+                        ],
+                        "maxSize": 10,
+                        "title": "Copy of Passport",
+                        "desc": "Upload both front and back of Passport copy."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "passportDocument",
+                    "type": "conditional",
+                    "dependsOn": "uniqueId",
+                    "showWhen": "passport",
+                    "fields": [
+                      {
+                        "id": "passportDocument",
+                        "type": "fileUploadMultiple",
+                        "description": "All officially endorsed translated versions must be provided for any non-English documents, and we require certified documents.",
+                        "label": "Passport Document",
+                        "disableGridView": true,
+                        "placeholder": "Upload PDF, JPG, or PNG file (max 10MB)",
+                        "allowedTypes": [
+                          "pdf",
+                          "jpg",
+                          "png"
+                        ],
+                        "maxSize": 10,
+                        "title": "Copy of Passport",
+                        "desc": "Upload both front and back of Passport copy."
+                      }
+                    ]
+                  }
+                ],
+                "shares": [
+                  {
+                    "id": "shareholdingDetails",
+                    "type": "array",
+                    "hidetotal": true,
+                    "required": true,
+                    "label": "Shareholding Details",
+                    "hintText": "",
+                    "notFoundText": "Please add atleast one shareholding details",
+                    "ctaText": "Add",
+                    "itemFields": [
+                      {
+                        "id": "shareholdingCurrency",
+                        "type": "select",
+                        "label": "Share Currency",
+                        "showDisplayName": true,
+                        "displayOrder": 1,
+                        "placeholder": "Select currency",
+                        "required": true,
+                        "layout": "row",
+                        "options": "api:fetch-countries?currency=true",
+                        "searchable": true,
+                        "validations": [
+                          "required"
+                        ]
+                      },
+                      {
+                        "id": "shareholdingClass",
+                        "type": "select",
+                        "label": "Share Class",
+                        "showDisplayName": true,
+                        "displayOrder": 2,
+                        "layout": "row",
+                        "placeholder": "Select share class",
+                        "required": true,
+                        "options": [
+                          {
+                            "value": "Ordinary",
+                            "label": "Ordinary"
+                          },
+                          {
+                            "value": "Preference",
+                            "label": "Preference"
+                          }
+                        ],
+                        "validations": [
+                          "required"
+                        ]
+                      },
+                      {
+                        "id": "noOfShares",
+                        "type": "number",
+                        "label": "Number of Shares",
+                        "showDisplayName": true,
+                        "displayOrder": 3,
+                        "placeholder": "Enter Total number of Shares",
+                        "required": true,
+                        "validations": [
+                          "required"
+                        ]
+                      },
+                      {
+                        "id": "issuedShareCapital",
+                        "type": "number",
+                        "layout": "row",
+                        "label": "Issued Share Capital",
+                        "showDisplayName": true,
+                        "displayOrder": 4,
+                        "placeholder": "Enter Issued Share Capital",
+                        "validations": [
+                          "required"
+                        ]
+                      },
+                      {
+                        "id": "paidUpShareCapital",
+                        "type": "number",
+                        "layout": "row",
+                        "label": "Paid-Up Share Capital",
+                        "showDisplayName": true,
+                        "displayOrder": 5,
+                        "placeholder": "Enter Paid-Up Share Capital",
+                        "validations": [
+                          "required"
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "corporate": [
+                  {
+                    "id": "typeOfCorporation",
+                    "type": "select",
+                    "label": "Type of Corporate Partner",
+                    "searchable": false,
+                    "required": true,
+                    "options": [
+                      {
+                        "value": "Corporate Shareholder",
+                        "label": "Corporate Shareholder"
+                      },
+                      {
+                        "value": "General Partner (LP) ",
+                        "label": "General Partner (LP) "
+                      },
+                      {
+                        "value": " Limited Partner (LP)",
+                        "label": " Limited Partner (LP)"
+                      },
+                      {
+                        "value": " Partner (LLP)",
+                        "label": " Partner (LLP)"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "companyName",
+                    "type": "text",
+                    "layout": "row",
+                    "label": "Name of the Immediate Corporate Shareholder",
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "uniqueIdentificationNumber",
+                    "type": "text",
+                    "layout": "row",
+                    "label": "Unique Entity Number / Registration Number of the Corporate Shareholder / Corporate Partner",
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "officeAddress",
+                    "type": "address",
+                    "label": "Registered Office Address",
+                    "placeholder": "123 Corporate Street, #01-01, Singapore 123456",
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "incorporation",
+                    "type": "date",
+                    "layout": "row",
+                    "label": "Date of Incorporation",
+                    "placeholder": "DD/MM/YYYY",
+                    "required": true,
+                    "validations": [
+                      "required",
+                      "pastDate"
+                    ],
+                    "dateOnly": true
+                  },
+                  {
+                    "id": "placeOfIncorporation",
+                    "type": "select",
+                    "options": "api:fetch-countries",
+                    "layout": "row",
+                    "label": "Place of Incorporation",
+                    "placeholder": "Select place of incorporation",
+                    "required": true,
+                    "searchable": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "corporateStockCodeValues",
+                    "type": "array",
+                    "hidetotal": true,
+                    "label": "Stock Code and Name and Country of Stock Exchange",
+                    "hintText": "In case the Corporate Shareholder is a listed entity",
+                    "notFoundText": "Please add Stock Code and Name and Country of Stock Exchange",
+                    "ctaText": "Add",
+                    "maxItems": 1,
+                    "itemFields": [
+                      {
+                        "id": "stockCode",
+                        "type": "text",
+                        "label": "Stock Code",
+                        "layout": "row",
+                        "required": true
+                      },
+                      {
+                        "id": "nameOfStockExchange",
+                        "type": "text",
+                        "layout": "row",
+                        "label": "Name of Stock Exchange",
+                        "required": true
+                      },
+                      {
+                        "id": "stockCountry",
+                        "type": "select",
+                        "label": "Country where Stock Exchange is located",
+                        "placeholder": "Select country",
+                        "required": true,
+                        "options": "api:fetch-countries",
+                        "searchable": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "corporateLicenseDetails",
+                    "type": "array",
+                    "hidetotal": true,
+                    "label": "License No. and Name and Country where Regulator is located",
+                    "hintText": "In case the Corporate Shareholder / General Partner is a regulated/licensed entity",
+                    "notFoundText": "Please add License No. and Name and Country where the Regulator is located",
+                    "ctaText": "Add",
+                    "maxItems": 1,
+                    "itemFields": [
+                      {
+                        "id": "licenseNo",
+                        "type": "text",
+                        "label": "License No",
+                        "layout": "row",
+                        "required": true
+                      },
+                      {
+                        "id": "regulatorName",
+                        "type": "text",
+                        "layout": "row",
+                        "label": "Name of Regulator",
+                        "required": true
+                      },
+                      {
+                        "id": "regulatorCountry",
+                        "type": "select",
+                        "label": "Country where Regulator is located",
+                        "placeholder": "Select country",
+                        "required": true,
+                        "options": "api:fetch-countries",
+                        "searchable": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "corpIncorporationCertificate",
+                    "type": "fileUploadMultiple",
+                    "description": "All officially endorsed translated versions must be provided for any non-English documents, and we require certified documents.",
+                    "label": " Incorporation Certificate",
+                    "placeholder": "Upload PDF, JPG, or PNG file (max 10MB)",
+                    "allowedTypes": [
+                      "pdf",
+                      "jpg",
+                      "png",
+                      "docx"
+                    ],
+                    "maxSize": 10,
+                    "title": "Certified Certificate of Incorporation"
+                  },
+                  {
+                    "id": "companyExtract",
+                    "type": "fileUploadMultiple",
+                    "description": "All officially endorsed translated versions must be provided for any non-English documents, and we require certified documents.",
+                    "disableGridView": true,
+                    "label": "Company Extract",
+                    "placeholder": "Upload PDF, JPG, or PNG file (max 5MB) - Optional",
+                    "allowedTypes": [
+                      "pdf",
+                      "jpg",
+                      "png",
+                      "docx"
+                    ],
+                    "maxSize": 5,
+                    "validations": [],
+                    "title": "Certified extract of the company's details from the Registrar of Companies",
+                    "desc": "Business Profile / Certificate of Incumbency (Latest within last three months)"
+                  }
+                ],
+                "uhpCorporate": [
+                  {
+                    "id": "companyName",
+                    "type": "text",
+                    "label": "Name of the Ultimate Parent Company",
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "isUhpListed",
+                    "type": "radio",
+                    "label": "Is the Ultimate Parent Company listed?",
+                    "options": [
+                      {
+                        "value": "Yes",
+                        "label": "Yes"
+                      },
+                      {
+                        "value": "No",
+                        "label": "No"
+                      }
+                    ],
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "corporateStockCodeValuesDetails",
+                    "type": "conditional",
+                    "dependsOn": "isUhpListed",
+                    "showWhen": "Yes",
+                    "fields": [
+                      {
+                        "id": "corporateStockCodeValues",
+                        "type": "array",
+                        "hidetotal": true,
+                        "label": "Stock Code and Name and Country of Stock Exchange",
+                        "hintText": "In case this is a listed entity",
+                        "notFoundText": "Please add Stock Code and Name and Country of Stock Exchange",
+                        "ctaText": "Add",
+                        "maxItems": 1,
+                        "itemFields": [
+                          {
+                            "id": "stockCode",
+                            "type": "text",
+                            "label": "Stock Code",
+                            "layout": "row",
+                            "required": true
+                          },
+                          {
+                            "id": "nameOfStockExchange",
+                            "type": "text",
+                            "layout": "row",
+                            "label": "Name of Stock Exchange",
+                            "required": true
+                          },
+                          {
+                            "id": "stockCountry",
+                            "type": "select",
+                            "label": "Country where Stock Exchange is located",
+                            "placeholder": "Select country",
+                            "required": true,
+                            "options": "api:fetch-countries",
+                            "searchable": true
+                          }
+                        ],
+                        "required": true,
+                        "validations": [
+                          "required"
+                        ]
+                      }
+                    ],
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "isUhpRegulated",
+                    "type": "radio",
+                    "label": "Is the Ultimate Parent Company regulated?",
+                    "options": [
+                      {
+                        "value": "Yes",
+                        "label": "Yes"
+                      },
+                      {
+                        "value": "No",
+                        "label": "No"
+                      }
+                    ],
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "uhpRegulatedDetails",
+                    "type": "conditional",
+                    "dependsOn": "isUhpRegulated",
+                    "showWhen": "Yes",
+                    "fields": [
+                      {
+                        "id": "corporateLicenseDetails",
+                        "type": "array",
+                        "hidetotal": true,
+                        "label": "License No. and Name and Country where Regulator is Located",
+                        "hintText": "In case the Corporate Shareholder / General Partner is a regulated/licensed entity",
+                        "notFoundText": "Please add License No. and Name and Country where the Regulator is located",
+                        "ctaText": "Add",
+                        "maxItems": 1,
+                        "itemFields": [
+                          {
+                            "id": "licenseNo",
+                            "type": "text",
+                            "label": "License No",
+                            "layout": "row",
+                            "required": true
+                          },
+                          {
+                            "id": "regulatorName",
+                            "type": "text",
+                            "layout": "row",
+                            "label": "Name of Regulator",
+                            "required": true
+                          },
+                          {
+                            "id": "regulatorCountry",
+                            "type": "select",
+                            "label": "Country where Regulator is located",
+                            "placeholder": "Select country",
+                            "required": true,
+                            "options": "api:fetch-countries",
+                            "searchable": true
+                          }
+                        ],
+                        "required": true,
+                        "validations": [
+                          "required"
+                        ]
+                      }
+                    ],
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "isStatuaryBoard",
+                    "type": "radio",
+                    "label": "Is the Ultimate Parent Company a Statutory Board?",
+                    "options": [
+                      {
+                        "value": "Yes",
+                        "label": "Yes"
+                      },
+                      {
+                        "value": "No",
+                        "label": "No"
+                      }
+                    ],
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "statuaryBoardDetails",
+                    "type": "conditional",
+                    "dependsOn": "isStatuaryBoard",
+                    "showWhen": "Yes",
+                    "fields": [
+                      {
+                        "id": "statuaryBoard",
+                        "type": "text",
+                        "label": "Statutory Board",
+                        "required": true,
+                        "validations": [
+                          "required"
+                        ]
+                      }
+                    ],
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "isGovernmentEntity",
+                    "type": "radio",
+                    "label": "Is the Ultimate Parent Company a Government Entity?",
+                    "options": [
+                      {
+                        "value": "Yes",
+                        "label": "Yes"
+                      },
+                      {
+                        "value": "No",
+                        "label": "No"
+                      }
+                    ],
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  },
+                  {
+                    "id": "governmentEntityDetails",
+                    "type": "conditional",
+                    "dependsOn": "isGovernmentEntity",
+                    "showWhen": "Yes",
+                    "fields": [
+                      {
+                        "id": "governmentEntity",
+                        "type": "text",
+                        "label": "Government Entity",
+                        "required": true,
+                        "validations": [
+                          "required"
+                        ]
+                      }
+                    ],
+                    "required": true,
+                    "validations": [
+                      "required"
+                    ]
+                  }
+                ]
+              },
+              "config": {
+                "shareholderTypes": {
+                  "personal": {
+                    "name": "Individual Shareholder",
+                    "description": "Individual person owning shares in the company",
+                    "icon": "User",
+                    "defaultRelationship": "Shareholder"
+                  },
+                  "corporate": {
+                    "name": "Corporate Shareholder",
+                    "description": "Corporate entity or company owning shares",
+                    "icon": "Building",
+                    "defaultRelationship": "Corporate Shareholder"
+                  },
+                  "uhpCorporate": {
+                    "name": "Corporate Shareholder",
+                    "description": "Corporate entity or company owning shares",
+                    "icon": "Building",
+                    "defaultRelationship": "UHP"
+                  }
+                },
+                "autoSelectRelationships": [
+                  "Beneficial Owner",
+                  "Director/Shareholder",
+                  "Shareholder",
+                  "Managing Director"
+                ],
+                "excludedFromShareholderRole": [
+                  "Auditor",
+                  "Company Secretary",
+                  "Alternate Director"
+                ],
+                "validation": {
+                  "allowZeroShares": false,
+                  "requireAllFieldsComplete": true,
+                  "validateSharePercentages": true,
+                  "requireAtLeastOneShareholder": true
+                },
+                "ui": {
+                  "showSharePercentageInTable": true,
+                  "allowInlineEditing": false,
+                  "confirmDelete": true,
+                  "showDirectorShareholderToggle": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structure-documentation",
+      "name": "Documentation",
+      "order": 4,
+      "description": "Shareholding structure and supporting documents",
+      "screens": [
+        {
+          "id": "structure_information_screen_v1",
+          "name": "Structure Information",
+          "path": "structure-info",
+          "stickyNotes": {
+            "title": "More about Shareholding Chart",
+            "instruction": [
+              {
+                "title": "Shareholding chart",
+                "type": "info",
+                "content": "This chart should clearly show the ownership structure, including all entities and their respective shareholdings.",
+                "additionalInfo": {
+                  "text": "View Sample",
+                  "link": "/shareholdingChart.docx",
+                  "type": "docx",
+                  "documentName": "Shareholding Chart",
+                  "title": "Sample Shareholding Chart"
+                }
+              }
+            ]
+          },
+          "isLastScreen": true,
+          "component": "Structure_Information",
+          "required": true,
+          "formFields": [
+            {
+              "id": "corporateShareholder",
+              "type": "radio",
+              "label": "Does the Client Entity have a corporate shareholder?",
+              "options": [
+                {
+                  "value": "Yes",
+                  "label": "Yes"
+                },
+                {
+                  "value": "No",
+                  "label": "No"
+                }
+              ],
+              "required": true,
+              "validations": [
+                "required"
+              ],
+              "triggers": [
+                {
+                  "targetField": "shareholdingChart",
+                  "updateWhen": "No",
+                  "updatedValue": []
+                },
+                {
+                  "targetField": "updateShareholdingChartLater",
+                  "updateWhen": "Yes",
+                  "updatedValue": false
+                }
+              ]
+            },
+            {
+              "id": "updateShareholdingChartLaterDetails",
+              "type": "conditional",
+              "dependsOn": "corporateShareholder",
+              "showWhen": "Yes",
+              "fields": [
+                {
+                  "id": "updateShareholdingChartLater",
+                  "type": "boolean",
+                  "label": "Provide Later",
+                  "defaultValue": false,
+                  "required": false,
+                  "disabledOnVerification": true
+                }
+              ]
+            },
+            {
+              "id": "shareholdingChartDetails",
+              "type": "conditional",
+              "dependsOn": "corporateShareholder",
+              "showWhen": "Yes",
+              "fields": [
+                {
+                  "id": "shareholdingChart",
+                  "type": "fileUploadMultiple",
+                  "description": "All officially endorsed translated versions must be provided for any non-English documents, and we require certified documents.",
+                  "disableGridView": true,
+                  "label": "Shareholding Chart",
+                  "sampleView": {
+                    "additionalInfo": {
+                      "text": "View Sample",
+                      "link": "/shareholdingChart.docx",
+                      "type": "docx",
+                      "documentName": "Shareholding Chart",
+                      "title": "Sample Shareholding Chart"
+                    }
+                  },
+                  "viewSampleLink": "/shareholdingChart.docx",
+                  "placeholder": "Upload PDF, JPG, or PNG file (max 10MB)",
+                  "allowedTypes": [
+                    "pdf",
+                    "jpg",
+                    "png",
+                    "docx"
+                  ],
+                  "maxSize": 10,
+                  "validations": [
+                    "required"
+                  ],
+                  "title": "Shareholding Chart",
+                  "desc": "Please upload a clear diagram showing all ownership layers and percentage holdings between entities",
+                  "conditionalRequired": true,
+                  "requiredWhen": "updateShareholdingChartLater",
+                  "showWhen": false,
+                  "requiredOnVerification": {
+                    "enableWhen": "updateShareholdingChartLater",
+                    "hasValue": true
+                  }
+                }
+              ]
+            },
+            {
+              "id": "incorporationCertificateDetails",
+              "type": "conditional",
+              "dependsOn": "incorporationType",
+              "showWhen": "existing",
+              "fields": [
+                {
+                  "id": "incorporationCertificate",
+                  "type": "fileUploadMultiple",
+                  "disableGridView": true,
+                  "label": "Incorporation Certificate",
+                  "description": "All officially endorsed translated versions must be provided for any non-English documents, and we require certified documents.",
+                  "placeholder": "Upload PDF, JPG, or PNG file (max 5MB)",
+                  "allowedTypes": [
+                    "pdf",
+                    "jpg",
+                    "png",
+                    "docx"
+                  ],
+                  "maxSize": 5,
+                  "title": "Company incorporation certificate",
+                  "desc": "The official certificate issued by the Registrar of Companies when your company was formed"
+                }
+              ]
+            },
+            {
+              "id": "companyExtract",
+              "type": "conditional",
+              "dependsOn": "incorporationType",
+              "showWhen": "existing",
+              "fields": [
+                {
+                  "id": "companyExtract",
+                  "type": "fileUploadMultiple",
+                  "disableGridView": true,
+                  "label": "Company Extract",
+                  "placeholder": "Upload PDF, JPG, or PNG file (max 5MB) - Optional",
+                  "required": false,
+                  "allowedTypes": [
+                    "pdf",
+                    "jpg",
+                    "png",
+                    "docx"
+                  ],
+                  "maxSize": 5,
+                  "validations": [],
+                  "description": "All officially endorsed translated versions must be provided for any non-English documents, and we require certified documents.",
+                  "title": "Company registry extract",
+                  "desc": "Recent official extract (not older than 3 months) showing current directors, shareholders and registered address"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "stageMapping": {
+    "prelim_kyc": {
+      "values": [
+        "prelim_kyc",
+        "prelim_kyc_welcome_email",
+        "prelim_kyc_inprogress",
+        "prelim_kyc_submitted",
+        "prelim_kyc_success",
+        "prelim_kyc_submitted_processed",
+        "prelim_kyc_success_processed",
+        "prelim_kyc_failure",
+        "prelim_kyc_failure_processed"
+      ],
+      "label": "Prelim_KYC",
+      "emailTemplateId": "PRELIM_KYC_SUBMITTED"
+    },
+    "onboarding": {
+      "values": [
+        "onboarding_notstarted_welcome_email",
+        "onboarding_notstarted",
+        "onboarding_verification_inprogress",
+        "onboarding_inprogress",
+        "onboarding_submitted",
+        "onboarding_verification"
+      ],
+      "label": "Onboarding",
+      "emailTemplateId": "ONBOARDING_SUBMITTED"
+    }
+  },
+  "skipSteps": [],
+  "encryptMetaKeys": [
+    "email",
+    "ssic",
+    "uen",
+    "uenNumber",
+    "clientName",
+    "clientEmail",
+    "acraRecordData",
+    "userName",
+    "cssic",
+    "nomineeDirectors",
+    "emailVerifiedBy",
+    "pastEmails"
+  ],
+  "validations": {
+    "crossFieldValidation": [
+      {
+        "id": "identityDocumentValidation",
+        "description": "Ensure at least one form of identity document is provided",
+        "fields": [
+          "singaporeIC",
+          "foreignPassport",
+          "finCopy"
+        ],
+        "validationFunction": "validateIdentityDocuments"
+      },
+      {
+        "id": "shareholdingsValidation",
+        "description": "Ensure the sum of all shareholding percentages equals 100%",
+        "fields": [
+          "individualShareholdings.*.shareholdingPercentage",
+          "corporateShareholdings.*.shareholdingPercentage"
+        ],
+        "validationFunction": "validateShareholdingPercentages"
+      },
+      {
+        "id": "capitalValidation",
+        "description": "Ensure financial information is consistent across all sections",
+        "fields": [
+          "authorizedCapital",
+          "issuedCapital",
+          "issuedShareCapital",
+          "paidUpShareCapital",
+          "totalUnpaid"
+        ],
+        "validationFunction": "validateCapitalConsistency"
+      }
+    ]
+  },
+  "apiEndpoints": {
+    "submit": "/api/kyc/submit",
+    "save": "/api/kyc/save",
+    "validate": "/api/kyc/validate",
+    "fetchCountries": "/api/lookup/countries",
+    "fetchCurrencies": "/api/lookup/currencies",
+    "fetchIndustryCodes": "/api/lookup/industry-codes"
+  },
+  "permissions": {
+    "create": [
+      "user",
+      "admin"
+    ],
+    "read": [
+      "user",
+      "admin"
+    ],
+    "update": [
+      "user",
+      "admin"
+    ],
+    "delete": [
+      "admin"
+    ]
+  },
+  "settings": {
+    "saveProgressAutomatically": true,
+    "saveProgressInterval": 1,
+    "allowExit": true,
+    "allowSkipSteps": false,
+    "enableDraftMode": true,
+    "showProgressBar": true,
+    "enableBiometricVerification": true
+  }
+}

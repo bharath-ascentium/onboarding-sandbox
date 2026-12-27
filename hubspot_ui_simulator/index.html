@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HubSpot simulator</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; padding: 48px 16px; background: #f5f8fa; color: #33475b; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 32px; background: #fff; border: 1px solid #dfe3eb; border-radius: 6px; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  p { margin: 0 0 24px; color: #516f90; }
+  label { display: block; margin-bottom: 18px; font-weight: 600; }
+  input { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid #99acc2; border-radius: 4px; font: inherit; font-weight: 400; color: inherit; }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #7fd1de; outline-offset: 1px; }
+  button, .open { display: inline-block; padding: 11px 22px; border: 0; border-radius: 4px; background: #c93a14; color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  #error { margin: 18px 0 0; color: #b3261e; }
+  #result { margin-top: 24px; padding: 20px; background: #e5f5f8; border-radius: 4px; }
+  #result p { color: inherit; margin-bottom: 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Send Onboarding Form</h1>
+  <p>Local HubSpot simulator. Use test details only. No email is sent.</p>
+
+  <form id="form">
+    <label>Client name <input name="clientName" autocomplete="off" required></label>
+    <label>Client email <input name="clientEmail" type="email" autocomplete="off" required></label>
+    <label>Proposed company name <input name="companyName" autocomplete="off" required></label>
+    <label>Deal owner email <input name="dealOwnerEmail" type="email" autocomplete="off" required></label>
+    <button id="send">Send Onboarding Form</button>
+  </form>
+
+  <p id="error" role="alert" hidden></p>
+
+  <section id="result" aria-live="polite" hidden>
+    <p>Form created for deal <strong id="deal"></strong>. When the app asks for an email, type <strong id="email"></strong>.</p>
+    <a class="open" id="open" target="_blank" rel="noopener">Open form</a>
+  </section>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  $("form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(event.target));
+    $("error").hidden = $("result").hidden = true;
+    $("send").disabled = true;
+    $("send").textContent = "Creating form…";
+
+    try {
+      const response = await fetch("/api/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+
+      $("deal").textContent = result.dealId;
+      $("email").textContent = values.clientEmail.trim();
+      $("open").href = result.formUrl;
+      $("result").hidden = false;
+    } catch (error) {
+      $("error").textContent = error.message;
+      $("error").hidden = false;
+    } finally {
+      $("send").disabled = false;
+      $("send").textContent = "Send Onboarding Form";
+    }
+  });
+</script>
+</body>
+</html>
