@@ -3,6 +3,7 @@ import "../../app/globals.css";
 import "react-phone-input-2/lib/style.css";
 import { WorkflowProvider } from "@/main/contexts/WorkflowContext";
 import { FormProvider } from "@/main/contexts/FormContext";
+import { Assistant } from "@/main/aiWidget/Assistant";
 import { FormBridge } from "@/main/formBridge/FormBridge";
 import { Loader2 } from "lucide-react";
 import { Suspense } from "react";
@@ -26,6 +27,7 @@ export default function RootLayout({
         <FormProvider>
           {children}
           {process.env.NEXT_PUBLIC_FORM_BRIDGE === "on" && <FormBridge />}
+          {process.env.NEXT_PUBLIC_AI_WIDGET === "on" && <Assistant />}
           <Toaster position="top-right" />
         </FormProvider>
       </WorkflowProvider>

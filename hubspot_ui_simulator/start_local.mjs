@@ -40,7 +40,12 @@ const run = (args) =>
   spawn(process.execPath, args, {
     cwd: ROOT,
     stdio: "inherit",
-    env: { ...process.env, APP_MODE: "local", NEXT_PUBLIC_FORM_BRIDGE: "on" },
+    env: {
+      ...process.env,
+      APP_MODE: "local",
+      NEXT_PUBLIC_FORM_BRIDGE: "on",
+      NEXT_PUBLIC_AI_WIDGET: "on",
+    },
   });
 
 // The app calls itself on port 3000, so the port can't change.
