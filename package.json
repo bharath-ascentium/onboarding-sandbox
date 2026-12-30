@@ -18,7 +18,7 @@
     "@azure/search-documents": "^12.1.0",
     "@azure/storage-blob": "^12.27.0",
     "@hookform/resolvers": "^5.0.1",
-    "@incorp-inc/ai-widget": "file:packages/incorp-inc-ai-widget-0.1.0.tgz",
+    "@incorp-inc/ai-widget": "file:packages/incorp-inc-ai-widget-0.2.0.tgz",
     "@incorp-inc/azure-db-package": "^1.0.9",
     "@incorp-inc/commons-package": "1.0.562",
     "@incorp-inc/storybook-package": "^1.2.515",

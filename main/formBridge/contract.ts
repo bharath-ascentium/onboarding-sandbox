@@ -38,6 +38,8 @@ export interface FieldSchema {
   /** False when the bridge will always refuse to write this field */
   writable: boolean;
   step: string;
+  /** More steps that show the same question */
+  otherSteps?: string[];
   screen: string;
   description?: string;
   options?: string[];
@@ -51,6 +53,8 @@ export type AgentFormSchema = Record<string, FieldSchema>;
 
 export interface BridgeContext {
   app: string;
+  /** The random ID of the saved form. Never an email or anything personal */
+  formId: string;
   step: string;
   sectionPath: string;
 }

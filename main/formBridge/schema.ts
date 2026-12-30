@@ -45,6 +45,8 @@ export interface FieldConfig {
   conditionalHidden?: HiddenRule[];
   fields?: FieldConfig[];
   itemFields?: FieldConfig[];
+  /** The fields of one connected party, grouped by the tabs of its edit panel */
+  tabFields?: Record<string, FieldConfig[]>;
   steps?: ToggleStep[];
   autoSelectWhen?: {
     fieldName: string;
@@ -95,8 +97,8 @@ export interface FieldNode {
 export type FieldIndex = Map<string, FieldNode[]>;
 export type OptionLists = Record<string, string[]>;
 
-/** Version 1 covers Part A of the form only */
-const BRIDGE_STEPS = ["pre-deal-closing"];
+/** The assistant reads the whole form, but fills Part A only */
+const WRITABLE_STEPS = ["pre-deal-closing"];
 
 const WRITABLE_TYPES = new Set([
   "text",
@@ -117,8 +119,20 @@ const READ_ONLY_FIELDS = new Set([
   "addClientAdmin", // copies the client's details over the item
 ]);
 
+/** A list with rows. A list inside a row is read as one value instead. */
+export function isList(node: FieldNode): boolean {
+  return (
+    !node.array && ["array", "connectedParties"].includes(node.field.type ?? "")
+  );
+}
+
+export function isInWritableStep(node: FieldNode): boolean {
+  return WRITABLE_STEPS.includes(node.stepId);
+}
+
 export function isWritable(node: FieldNode): boolean {
   return (
+    isInWritableStep(node) &&
     WRITABLE_TYPES.has(node.field.type ?? "") &&
     !READ_ONLY_FIELDS.has(node.field.id)
   );
@@ -151,9 +165,11 @@ export function buildFieldIndex(workflow: WorkflowConfig): FieldIndex {
       addToggle(field, prefix, base);
       return;
     }
-    if (field.type === "array") {
+    if (isList({ ...base, field, pattern: field.id })) {
       addNode({ ...base, field, pattern: `${prefix}${field.id}[]` });
-      field.itemFields?.forEach((child) =>
+      const children =
+        field.itemFields ?? Object.values(field.tabFields ?? {}).flat();
+      children.forEach((child) =>
         addField(child, `${prefix}${field.id}[].`, {
           ...base,
           array: field,
@@ -219,7 +235,6 @@ export function buildFieldIndex(workflow: WorkflowConfig): FieldIndex {
   };
 
   for (const step of workflow.steps) {
-    if (!BRIDGE_STEPS.includes(step.id)) continue;
     for (const screen of step.screens) {
       screen.formFields?.forEach((field) =>
         addField(field, "", { parents: [], screen, stepId: step.id })
@@ -323,10 +338,11 @@ export function getOptions(
   return field.options?.map((option) => String(option.value));
 }
 
-/** Lists such as nationalities, which the form loads from an API */
+/** Lists such as nationalities, which the form loads from an API. Only for fields the assistant can fill */
 export function getOptionSources(index: FieldIndex): string[] {
   const sources = [...index.values()]
     .flat()
+    .filter(isWritable)
     .map((node) => node.field.options)
     .filter((options): options is string => typeof options === "string");
   return [...new Set(sources)];
@@ -339,15 +355,9 @@ export function buildAgentSchema(
 ): AgentFormSchema {
   const schema: AgentFormSchema = {};
 
-  for (const [pattern, [node]] of index) {
-    const { field, screen, stepId } = node;
-    // The onboarding type is fixed, so these can never appear for this client
-    const isNeverShown = [
-      screen,
-      node.array,
-      ...node.parents,
-      field,
-    ].some((part) =>
+  // The onboarding type is fixed, so some places can never appear for this client
+  const canBeShown = (node: FieldNode) =>
+    ![node.screen, node.array, ...node.parents, node.field].some((part) =>
       isHiddenByRules(
         part?.conditionalHidden?.filter(
           (rule) => rule.dependsOn === "onboardingType"
@@ -356,7 +366,15 @@ export function buildAgentSchema(
         onboardingType
       )
     );
-    if (isNeverShown) continue;
+
+  for (const [pattern, nodes] of index) {
+    // Part A and Part B share some questions
+    const shown = nodes.filter(canBeShown);
+    if (shown.length === 0) continue;
+    const [node] = shown;
+    const { field, screen, stepId } = node;
+    const steps = new Set(shown.map((place) => place.stepId));
+    steps.delete(stepId);
 
     const regex = field.validations?.find((rule) => rule.startsWith("regex:"));
     const entry: FieldSchema = {
@@ -367,6 +385,7 @@ export function buildAgentSchema(
       step: stepId,
       screen: screen.id,
     };
+    if (steps.size > 0) entry.otherSteps = [...steps];
     if (field.description) entry.description = field.description;
     if (field.type === "date") entry.format = "YYYY-MM-DD";
     if (regex) entry.pattern = regex.slice("regex:".length);

@@ -17,14 +17,28 @@ export const assistantConfig: AssistantConfig = {
   resizable: true,
   upload: { enabled: true },
 
-  // Sample text. Add, remove or reorder cards here
+  // Add, remove or reorder cards here. The facts match main/components/welcomePage
   guide: {
     heading: "A Quick Guide",
-    intro: "Sample guide for the onboarding form.",
+    intro: "What you need to complete your onboarding form.",
     cards: [
-      { title: "Fill in your details", text: "Go through the form one step at a time." },
-      { title: "Check your answers", text: "Look over each step before you continue." },
-      { title: "Submit the form", text: "Only you can submit it." },
+      {
+        title: "Part A: Basic Information",
+        text: "Takes 5 to 10 minutes. You'll need:\n• Company name and registration number\n• Contact details\n• Names and roles of key individuals",
+      },
+      {
+        title: "Part B: Supporting Documents",
+        text: "Takes 10 to 20 minutes. You'll need:\n• Passport copy or government-issued ID\n• Proof of residential address\n• Business registration documents\n• Any relevant compliance or tax certificates",
+      },
+      {
+        title: "Check and submit",
+        text: "Look over your answers before you continue. Only you can submit the form.",
+      },
+      {
+        title: "Your data is safe",
+        text: "Your information is handled in accordance with our privacy policy.",
+        link: { label: "Read our privacy policy", url: "https://www.ascentium.com/privacy-policy" },
+      },
     ],
   },
 

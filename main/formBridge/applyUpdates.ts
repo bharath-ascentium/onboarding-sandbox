@@ -84,8 +84,10 @@ function tryUpdate(
   const item = findItem(form, target);
   if (target.itemId && !item) return refuse("This item doesn't exist");
 
-  const node = target.nodes.find((candidate) =>
-    isVisible(candidate, form, item, rules.onboardingType)
+  const node = target.nodes.find(
+    (candidate) =>
+      isWritable(candidate) &&
+      isVisible(candidate, form, item, rules.onboardingType)
   );
   if (!node) return wait("This field isn't shown on the form right now");
   if (!isEnabled(node, form, rules.isVerification)) {

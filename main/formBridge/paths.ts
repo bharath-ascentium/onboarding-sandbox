@@ -1,9 +1,10 @@
-import type {
-  FieldConfig,
-  FieldIndex,
-  FieldNode,
-  FormValues,
-  ToggleBranch,
+import {
+  isList,
+  type FieldConfig,
+  type FieldIndex,
+  type FieldNode,
+  type FormValues,
+  type ToggleBranch,
 } from "./schema";
 
 export interface FieldTarget {
@@ -210,18 +211,19 @@ export function flattenValues(
 ): Map<string, unknown> {
   const values = new Map<string, unknown>();
   for (const [pattern, [node]] of index) {
-    if (node.field.type === "array") continue;
+    if (isList(node)) continue;
     if (!node.array) {
       values.set(pattern, readField(node, form));
       continue;
     }
     const fieldPath = pattern.slice(`${node.array.id}[].`.length);
-    for (const item of getItems(form, node.array.id)) {
+    getItems(form, node.array.id).forEach((item, position) => {
+      // Rows filled from ACRA can come without an id
       values.set(
-        `${node.array.id}.${String(item.id)}.${fieldPath}`,
+        `${node.array?.id}.${String(item.id ?? position)}.${fieldPath}`,
         readField(node, item)
       );
-    }
+    });
   }
   return values;
 }
@@ -249,7 +251,7 @@ export function pickValues(index: FieldIndex, form: FormValues): FormValues {
   };
 
   for (const [node] of index.values()) {
-    if (node.field.type === "array") {
+    if (isList(node)) {
       picked[node.field.id] = getItems(form, node.field.id).map(({ id }) => ({
         id,
       }));

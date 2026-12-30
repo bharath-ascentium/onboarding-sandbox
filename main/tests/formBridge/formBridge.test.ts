@@ -65,6 +65,22 @@ describe("schema", () => {
     expect(schema.proposedNames.writable).toBe(false);
   });
 
+  it("names every step that shows a question", () => {
+    const schema = buildAgentSchema(index, rules.optionLists, rules.onboardingType);
+    expect(schema.corporationType).toMatchObject({
+      step: "pre-deal-closing",
+      otherSteps: ["post-deal-closing"],
+    });
+    expect(schema.tradingNames.otherSteps).toBeUndefined();
+  });
+
+  it("keeps the shared questions when Part A doesn't show them", () => {
+    const schema = buildAgentSchema(index, {}, "onboarding_notstarted_welcome_email");
+    for (const name of ["corporationType", "incorporationType", "entityName", "proposedNames"]) {
+      expect(schema[name]).toMatchObject({ step: "post-deal-closing", writable: false });
+    }
+  });
+
   it("leaves out the director step when Prelim KYC is off", () => {
     const schema = buildAgentSchema(index, {}, "onboarding_notstarted_welcome_email");
     expect(schema["directorDetails[]"]).toBeUndefined();
@@ -89,6 +105,64 @@ describe("reading", () => {
     });
   });
 
+  it("returns the answers from Part B too", () => {
+    const partB = {
+      corporationType: "others",
+      registeredOfficeAddress: { country: "Singapore" },
+      industryCodeValues: { primaryIndustryCode: { primaryIndustryCodeOption: "62011" } },
+      paidUpCapital: [{ currency: "SGD", totalShares: 100 }],
+      tradingNames: "Sample Trading",
+      officerDetails: [
+        {
+          id: "p1",
+          fullName: "Demo Party",
+          uniqueId: { citizenshipCheck: "yes", nric: { nricNumber: "S0000000A" } },
+          shareholdingDetails: [{ id: "s1", noOfShares: 100 }],
+        },
+        { id: "p2", companyName: "Sample Pte Ltd" },
+      ],
+      corporateShareholder: "Yes",
+      shareholdingChart: [{ id: "f1", name: "chart.pdf" }],
+    };
+    const form = {
+      ...partB,
+      officerDetails: partB.officerDetails.map((item) => ({ ...item, internalNote: "secret" })),
+    };
+    const values = pickValues(index, form);
+    expect(values).toMatchObject({
+      ...partB,
+      officerDetails: [
+        { ...partB.officerDetails[0], uniqueId: { nric: { nricNumber: "S0000000A" } } },
+        partB.officerDetails[1],
+      ],
+    });
+    expect(JSON.stringify(values)).not.toContain("secret");
+    expect(read(form, "officerDetails.p1.fullName")).toBe("Demo Party");
+  });
+
+  it("covers every field on every screen of the form", () => {
+    const steps = (workflow as unknown as WorkflowConfig).steps;
+    const covered = new Set([...index.values()].flat().map(({ screen }) => screen.id));
+    expect([...covered].sort()).toEqual(steps.flatMap((step) => step.screens.map(({ id }) => id)).sort());
+
+    const missing: string[] = [];
+    const known = new Set([...index.values()].flat().flatMap(({ field, array, branch }) => [field.id, array?.id, branch?.toggle.id]));
+    const visit = (fields: FormValues[] | undefined) =>
+      fields?.forEach((field) => {
+        if (field.type === "conditional") return visit(field.fields as FormValues[]);
+        if (field.type && !field.hideView && !known.has(field.id as string)) missing.push(field.id as string);
+      });
+    steps.forEach((step) => step.screens.forEach((screen) => visit(screen.formFields as unknown as FormValues[])));
+    expect(missing).toEqual([]);
+  });
+
+  it("reports each changed row, also when a row has no id", () => {
+    const rows = (first: string) => [{ currency: first }, { currency: "SGD" }];
+    expect(
+      getChangedPaths(index, { paidUpCapital: rows("USD") }, { paidUpCapital: rows("MYR") })
+    ).toEqual(["paidUpCapital.0.currency"]);
+  });
+
   it("reports the paths that changed", () => {
     const before = { agentFullName: "A", directorDetails: [{ id: "d1", fullName: "A" }] };
     const after = { agentFullName: "A", directorDetails: [{ id: "d1", fullName: "B" }] };
@@ -107,6 +181,16 @@ describe("writing", () => {
       agentEmail: "demo@example.com",
       "directorDetails.0.fullName": "x",
     });
+    expect(results.every(({ ok }) => !ok)).toBe(true);
+    expect(changes).toEqual([]);
+  });
+
+  it("still fills Part A only", () => {
+    const schema = buildAgentSchema(index, rules.optionLists, rules.onboardingType);
+    const writable = Object.values(schema).filter((field) => field.writable);
+    expect(new Set(writable.map(({ step }) => step))).toEqual(new Set(["pre-deal-closing"]));
+    const form = { ...open, officerDetails: [{ id: "p1" }] };
+    const { results, changes } = apply(form, { tradingNames: "Demo", "officerDetails.p1.fullName": "Demo" });
     expect(results.every(({ ok }) => !ok)).toBe(true);
     expect(changes).toEqual([]);
   });

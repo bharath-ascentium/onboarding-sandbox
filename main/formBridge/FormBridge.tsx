@@ -34,6 +34,7 @@ import {
   buildFieldIndex,
   getOptionSources,
   isEnabled,
+  isInWritableStep,
   isVisible,
   type FieldNode,
   type FormValues,
@@ -96,13 +97,21 @@ export function FormBridge() {
   } = workflow;
   const formData: FormValues = workflow.formData;
 
-  const index = useMemo(
-    () =>
-      workflowDefinition
-        ? buildFieldIndex(workflowDefinition as unknown as WorkflowConfig)
-        : null,
+  // The app loads the definition again on every screen change. Comparing the
+  // content keeps the bridge open, because only a real change should close it.
+  const definition = useMemo(
+    () => (workflowDefinition ? JSON.stringify(workflowDefinition) : null),
     [workflowDefinition]
   );
+  const index = useMemo(
+    () =>
+      definition
+        ? buildFieldIndex(JSON.parse(definition) as WorkflowConfig)
+        : null,
+    [definition]
+  );
+  // Another form gets its own bridge
+  const formId = String(formData.id ?? "");
   const [optionLists, setOptionLists] = useState<OptionLists | null>(null);
 
   useEffect(() => {
@@ -276,6 +285,9 @@ export function FormBridge() {
 
       if (!canWrite()) return refuse(CLOSED);
       if (!node) return refuse("Unknown list");
+      if (!isInWritableStep(node)) {
+        return refuse("The assistant can't add to this list");
+      }
       if (!isVisible(node, form, undefined, onboardingType)) {
         return refuse("This list isn't shown on the form right now");
       }
@@ -307,7 +319,12 @@ export function FormBridge() {
 
     const getContext = () => {
       const { currentStep: step, currentScreen: screen } = latest.current;
-      return { app: "onboarding", step, sectionPath: `${step}/${screen}` };
+      return {
+        app: "onboarding",
+        formId,
+        step,
+        sectionPath: `${step}/${screen}`,
+      };
     };
 
     const bridge: Bridge = {
@@ -403,7 +420,7 @@ export function FormBridge() {
       reviewStore.reset();
       bridgeLog("GONE", "bridge is closed");
     };
-  }, [isReady, index, optionLists, onboardingType]);
+  }, [isReady, index, optionLists, onboardingType, formId]);
 
   // Say which fields changed, never what they changed to
   const previousForm = useRef<FormValues | null>(null);
@@ -417,7 +434,8 @@ export function FormBridge() {
     }
     const before = previousForm.current;
     previousForm.current = formData;
-    if (!before || before === formData) return;
+    // Another form's answers are not changes to this one
+    if (!before || before === formData || before.id !== formData.id) return;
 
     const byUser = !isWriting.current;
     for (const path of getChangedPaths(index, before, formData)) {

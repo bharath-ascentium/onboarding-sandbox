@@ -1,6 +1,6 @@
 /** @jest-environment jsdom */
 import { cleanup, render, waitFor } from "@testing-library/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import workflow from "@/workflows/sg/incorporation-v1.json";
 import { AiFieldBadge } from "@/main/formBridge/AiFieldBadge";
 import { FormBridge } from "@/main/formBridge/FormBridge";
@@ -18,8 +18,19 @@ const START = { id: "record-1", capacity: ["Director"] };
 let screen: { form: FormValues; type: (id: string, value: unknown) => void };
 
 /** A small form that clears the ID when nationality changes, like the real one */
-function TestForm(props: { stageCompleted?: boolean; loggedEmail?: string; rejects?: string }) {
-  const [formData, setFormData] = useState<FormValues>(START);
+function TestForm(props: {
+  stageCompleted?: boolean;
+  loggedEmail?: string;
+  rejects?: string;
+  definition?: unknown;
+  screenId?: string;
+  recordId?: string;
+}) {
+  const [answers, setFormData] = useState<FormValues>(START);
+  const formData = useMemo(
+    () => (props.recordId ? { ...answers, id: props.recordId } : answers),
+    [answers, props.recordId]
+  );
   const update = (id: string, value: unknown) =>
     setFormData((previous) => ({ ...previous, [id]: value }));
 
@@ -34,10 +45,10 @@ function TestForm(props: { stageCompleted?: boolean; loggedEmail?: string; rejec
   }, [formData, props.rejects]);
 
   workflowState = {
-    workflowDefinition: workflow,
+    workflowDefinition: props.definition ?? workflow,
     onboardingType: "prelim_kyc_welcome_email",
     currentStep: "pre-deal-closing",
-    currentScreen: "agent-info",
+    currentScreen: props.screenId ?? "agent-info",
     emailVerified: true,
     currentLoggedEmail: props.loggedEmail ?? "client@example.com",
     stageCompleted: props.stageCompleted ?? false,
@@ -136,6 +147,48 @@ it("signals names without values and tracks who changed what", async () => {
   expect(JSON.stringify(events)).not.toMatch(/Demo Person|Typed Name/);
 });
 
+/** Continue shows another screen and loads the same form definition again */
+const pressContinue = async (view: ReturnType<typeof render>, screenId: string) => {
+  view.rerender(<TestForm screenId={screenId} definition={structuredClone(workflow)} />);
+  await new Promise((resolve) => setTimeout(resolve, 100));
+};
+
+it("stays open on Continue, and keeps the marks on AI-filled fields", async () => {
+  const { view, bridge } = await openForm();
+  await setValues({ agentFullName: "Demo Person" });
+  await pressContinue(view, "individual_information_screen_v1");
+  expect(events.map(([name]) => name)).not.toContain("bridge-gone");
+  expect(window.__ascentiumBridge).toBe(bridge);
+  expect(bridge.getReviewState()).toEqual({ agentFullName: "unreviewed" });
+});
+
+it("reads the current answers from both Part A screens after Continue", async () => {
+  const { view, bridge } = await openForm();
+  screen.type("agentFullName", "First Name");
+  await pressContinue(view, "individual_information_screen_v1");
+  screen.type("directorDetails", [{ id: "item-1", fullName: "Demo Director" }]);
+  await pressContinue(view, "agent_information_screen_v1");
+  screen.type("agentFullName", "Latest Name");
+  await waitFor(() => expect(bridge.getValues("agentFullName")).toBe("Latest Name"));
+  expect(bridge.getValues()).toMatchObject({
+    capacity: ["Director"],
+    agentFullName: "Latest Name",
+    directorDetails: [{ id: "item-1", fullName: "Demo Director" }],
+  });
+  expect(bridge.getContext().sectionPath).toBe("pre-deal-closing/agent_information_screen_v1");
+});
+
+it("closes and opens again for another form, without reporting its answers as changes", async () => {
+  const { view, bridge } = await openForm({ recordId: "record-a" });
+  expect(bridge.getContext().formId).toBe("record-a");
+  events.splice(0);
+  view.rerender(<TestForm recordId="record-b" />);
+  await waitFor(() => expect(window.__ascentiumBridge?.getContext().formId).toBe("record-b"));
+  expect(events.map(([name]) => name)).toEqual(["bridge-gone", "bridge-ready"]);
+  // The old bridge can't read the new form
+  expect(bridge.getValues()).toBeUndefined();
+});
+
 it("adds a director and fills it by id", async () => {
   const { bridge } = await openForm();
   const added = await bridge.addItem("directorDetails", {
@@ -148,6 +201,13 @@ it("adds a director and fills it by id", async () => {
   expect(screen.form.directorDetails).toMatchObject([
     { fullName: "Demo Director", dateOfBirth: "1990-05-12", nationality: "" },
   ]);
+});
+
+it("doesn't add rows to a Part B list", async () => {
+  const { bridge } = await openForm();
+  const added = await bridge.addItem("officerDetails", { fullName: "Demo Party" });
+  expect(added.ok).toBe(false);
+  expect(screen.form.officerDetails).toBeUndefined();
 });
 
 it("closes after submission, even for a widget still holding it", async () => {
